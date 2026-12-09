@@ -21,14 +21,17 @@ class Config:
     FEATURE_NAMES_PATH = os.path.join(PREPROCESSING_DIR, 'feature_names.json')
     PREPROCESSING_CONFIG_PATH = os.path.join(PREPROCESSING_DIR, 'preprocessing_config.json')
 
-    # Metadata
+    # Metadata & Evaluation
     MODEL_METADATA_PATH = os.path.join(MODELS_DIR, 'model_metadata.json')
     TRAFFIC_METADATA_PATH = os.path.join(MODELS_DIR, 'traffic_prediction_metadata.json')
+    EVALUATION_REPORT_PATH = os.path.join(MODELS_DIR, 'evaluation_report.json')
 
-    # Processed Datasets
+    # Processed Datasets & History Database
     TEST_PARQUET_PATH = os.path.join(CYBER_DATA_DIR, 'test.parquet')
     TRAFFIC_TIMESERIES_PATH = os.path.join(TRAFFIC_DATA_DIR, 'network_traffic_timeseries.parquet')
+    HISTORY_DB_PATH = os.path.join(BASE_DIR, 'data', 'aegisnet_history.db')
 
-    # Upload Limits
+    # Upload & Processing Limits
     MAX_CONTENT_LENGTH = 100 * 1024 * 1024  # 100 MB max limit
+    MAX_CSV_ROWS = 500_000
     ALLOWED_EXTENSIONS = {'csv'}

@@ -11,8 +11,20 @@ class AnalyticsService:
         self.preprocessing_service = PreprocessingService()
 
     def analyze_dataframe(self, df: pd.DataFrame, is_demo=False):
+        if not self.model_service.is_loaded:
+            raise RuntimeError("ML classification models are not loaded.")
+
+        if df is None or not isinstance(df, pd.DataFrame) or df.empty:
+            raise ValueError("Uploaded CSV contains no network flow records.")
+
         # Preprocess features
-        X_raw, X_unscaled = self.preprocessing_service.preprocess_df(df)
+        _, X_unscaled = self.preprocessing_service.preprocess_df(df)
+
+        expected_features = len(self.model_service.feature_names)
+        if X_unscaled.ndim != 2 or X_unscaled.shape[1] != expected_features:
+            raise ValueError(
+                f"Invalid feature matrix shape: expected {expected_features} features."
+            )
 
         # 1. Level 1 Binary Predictions
         binary_preds = self.model_service.binary_model.predict(X_unscaled)
@@ -120,9 +132,14 @@ class AnalyticsService:
         }
 
     def get_demo_analysis(self):
-        # Load sample from test.parquet if present
+        # Load sample from test.parquet if present (read only required columns for speed)
         if os.path.exists(Config.TEST_PARQUET_PATH):
-            df_sample = pd.read_parquet(Config.TEST_PARQUET_PATH).head(1000)
+            cols = list(self.model_service.feature_names)
+            df_sample = pd.read_parquet(
+                Config.TEST_PARQUET_PATH,
+                columns=cols if cols else None,
+                engine='pyarrow',
+            ).head(1000)
             return self.analyze_dataframe(df_sample, is_demo=True)
         else:
             # Fallback synthetic frame with correct features

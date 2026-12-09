@@ -1,0 +1,52 @@
+{
+  "model_name": "Random Forest",
+  "target_definition": "Total_Bytes shifted by -1 (next 1-minute network traffic volume)",
+  "aggregation_interval": "1 minute",
+  "feature_count": 16,
+  "feature_names": [
+    "hour",
+    "minute",
+    "day_of_week",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_5",
+    "lag_10",
+    "rolling_mean_5",
+    "rolling_mean_10",
+    "rolling_std_10",
+    "Total_Packets",
+    "Flow_Count",
+    "Avg_Flow_Bytes",
+    "Avg_Flow_Packets",
+    "Attack_Percentage"
+  ],
+  "train_observations": 2060,
+  "test_observations": 516,
+  "time_range": {
+    "start": "2017-07-03 08:10:00",
+    "end": "2017-07-07 16:59:00",
+    "train_start": "2017-07-03 08:10:00",
+    "train_end": "2017-07-06 16:25:00",
+    "test_start": "2017-07-06 16:26:00",
+    "test_end": "2017-07-07 16:59:00"
+  },
+  "evaluation_metrics": {
+    "Naive Persistence Baseline": {
+      "MAE": 15744139.856589148,
+      "RMSE": 74093746.6712012,
+      "R2": -0.34408900418023003
+    },
+    "Random Forest": {
+      "MAE": 16555519.400508367,
+      "RMSE": 56716206.930099964,
+      "R2": 0.21244793849596444
+    },
+    "Gradient Boosting": {
+      "MAE": 18584091.591814283,
+      "RMSE": 58347433.668498255,
+      "R2": 0.16649456929242645
+    }
+  },
+  "timestamp": "2026-09-27T19:16:32.385480"
+}

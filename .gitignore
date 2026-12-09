@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.egg-info/
 
 # Virtual Environments
 venv/
@@ -16,6 +17,7 @@ env/
 
 # Node / Frontend
 node_modules/
+frontend/dist/
 dist/
 build/
 
@@ -23,17 +25,33 @@ build/
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db
 
-# Models
-models/*
-!models/.gitkeep
-
-# Environment Variables
+# Environment Variables & Secrets
 .env
+.env.*
+*.pem
+*.key
 
-# Dataset files
+# Local SQLite Databases, Logs & Temporary Uploads
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+logs/
+uploads/
+tmp/
+scratch/
+
+# Large Datasets (raw CIC-IDS2017 CSVs and derived parquet files)
 data/raw/
 data/processed/
 
-# Temporary / diagnostic scripts
-scratch/
+# Model Backups & Experimental Artifacts (required production models & metadata remain tracked)
+models/backups/
+models/experiments/
+
+# Local Reference PDFs
+Cyber Monitoring/

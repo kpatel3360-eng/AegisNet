@@ -7,16 +7,22 @@ export default {
   theme: {
     extend: {
       colors: {
+        soc: {
+          bg: '#060b14',
+          surface: '#0b1220',
+          elevated: '#10192b',
+          border: '#1e293b',
+        },
         dark: {
-          950: '#090d16',
-          900: '#0f172a',
-          800: '#1e293b',
-          700: '#334155'
+          950: '#060b14',
+          900: '#0b1220',
+          800: '#131d31',
+          700: '#1e293b'
         }
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace']
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
       }
     },
   },

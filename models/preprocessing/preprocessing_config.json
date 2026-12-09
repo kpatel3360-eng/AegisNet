@@ -1,0 +1,28 @@
+{
+  "raw_records": 2830743,
+  "dedup_records": 2522362,
+  "train_records": 2017889,
+  "test_records": 504473,
+  "num_features": 46,
+  "multiclass_labels": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "Heartbleed",
+    "Infiltration",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack - Brute Force",
+    "Web Attack - Sql Injection",
+    "Web Attack - XSS"
+  ],
+  "binary_labels": [
+    "ATTACK",
+    "BENIGN"
+  ]
+}

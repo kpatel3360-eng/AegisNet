@@ -1,8 +1,10 @@
+import logging
 from flask import Blueprint, jsonify
 from backend.services.analytics_service import AnalyticsService
 from backend.services.traffic_service import TrafficService
 from backend.services.model_service import ModelService
 
+logger = logging.getLogger("aegisnet.dashboard")
 dashboard_bp = Blueprint('dashboard', __name__)
 
 @dashboard_bp.route('/api/dashboard/summary', methods=['GET'])
@@ -39,5 +41,6 @@ def get_dashboard_summary():
         }
         return jsonify(payload), 200
 
-    except Exception as e:
-        return jsonify({"error": f"Failed to assemble dashboard summary: {str(e)}"}), 500
+    except Exception:
+        logger.exception("Failed to assemble dashboard summary")
+        return jsonify({"error": "Failed to assemble dashboard summary."}), 500

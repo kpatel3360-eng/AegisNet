@@ -13,7 +13,7 @@ class TrafficService:
         if not os.path.exists(self.timeseries_path):
             raise FileNotFoundError("Processed time-series dataset not found.")
 
-        ts_df = pd.read_parquet(self.timeseries_path)
+        ts_df = pd.read_parquet(self.timeseries_path, engine='pyarrow')
         ts_df['Timestamp'] = pd.to_datetime(ts_df['Timestamp'])
         ts_df = ts_df.sort_values('Timestamp').reset_index(drop=True)
 

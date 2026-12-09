@@ -1,0 +1,3817 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-05T17:36:26.569691+00:00",
+  "source_note": "Metrics computed strictly on held-out test splits using existing trained models and exact training feature alignment.",
+  "binary": {
+    "model_name": "Gradient Boosting Classifier (LightGBM GBDT)",
+    "model_type": "LGBMClassifier",
+    "model_file": "binary_gradient_boosting.joblib",
+    "task": "Binary Classification",
+    "training_dataset": "CIC-IDS2017 Train Split (2,017,889 deduplicated flows)",
+    "evaluation_dataset": "CIC-IDS2017 Held-Out Test Split (test.parquet, 504,473 flows)",
+    "feature_count": 46,
+    "supported_classes": [
+      "ATTACK",
+      "BENIGN"
+    ],
+    "test_samples": 504473,
+    "accuracy": 0.9988919129467781,
+    "precision": 0.9938716191765791,
+    "recall": 0.9996008265239035,
+    "f1_score": 0.9967279900259303,
+    "weighted_precision": 0.9988977986414461,
+    "weighted_recall": 0.9988919129467781,
+    "weighted_f1": 0.9988931806741984,
+    "benign_recall": 0.9987479042301758,
+    "confusion_matrix": {
+      "labels": [
+        "BENIGN",
+        "ATTACK"
+      ],
+      "matrix": [
+        [
+          418772,
+          525
+        ],
+        [
+          34,
+          85142
+        ]
+      ],
+      "tn": 418772,
+      "fp": 525,
+      "fn": 34,
+      "tp": 85142
+    },
+    "comparison_models": {
+      "Logistic Regression": {
+        "path": "models/binary_logistic_regression.joblib",
+        "metrics": {
+          "accuracy": 0.8199982952506873,
+          "precision": 0.48090437944320835,
+          "recall": 0.8323119188503804,
+          "f1": 0.60959104354406,
+          "benign_recall": 0.8174969055347403,
+          "attack_recall": 0.8323119188503804,
+          "attack_f1": 0.60959104354406,
+          "train_time": 234.3475079536438
+        }
+      },
+      "Random Forest": {
+        "path": "models/binary_random_forest.joblib",
+        "metrics": {
+          "accuracy": 0.9941027567382199,
+          "precision": 0.9788314790004078,
+          "recall": 0.9864046210200056,
+          "f1": 0.9826034582570713,
+          "benign_recall": 0.9956665561642464,
+          "attack_recall": 0.9864046210200056,
+          "attack_f1": 0.9826034582570713,
+          "train_time": 7.875417232513428
+        }
+      },
+      "Gradient Boosting": {
+        "path": "models/binary_gradient_boosting.joblib",
+        "metrics": {
+          "accuracy": 0.9988919129467781,
+          "precision": 0.9938716191765791,
+          "recall": 0.9996008265239035,
+          "f1": 0.9967279900259303,
+          "benign_recall": 0.9987479042301758,
+          "attack_recall": 0.9996008265239035,
+          "attack_f1": 0.9967279900259303,
+          "train_time": 8.744617938995361
+        }
+      }
+    }
+  },
+  "multiclass": {
+    "model_name": "Random Forest Classifier (LightGBM RF, class_weight=balanced)",
+    "model_type": "LGBMClassifier",
+    "model_file": "multiclass_random_forest_balanced.joblib",
+    "task": "Multiclass Classification",
+    "training_dataset": "CIC-IDS2017 Train Split (2,017,889 deduplicated flows)",
+    "evaluation_dataset": "CIC-IDS2017 Held-Out Test Split (test.parquet, 504,473 flows)",
+    "feature_count": 46,
+    "supported_classes": [
+      "BENIGN",
+      "Bot",
+      "DDoS",
+      "DoS GoldenEye",
+      "DoS Hulk",
+      "DoS Slowhttptest",
+      "DoS slowloris",
+      "FTP-Patator",
+      "Heartbleed",
+      "Infiltration",
+      "PortScan",
+      "SSH-Patator",
+      "Web Attack - Brute Force",
+      "Web Attack - Sql Injection",
+      "Web Attack - XSS"
+    ],
+    "test_samples": 504473,
+    "accuracy": 0.9986758458827331,
+    "weighted_precision": 0.9987972250286218,
+    "weighted_recall": 0.9986758458827331,
+    "weighted_f1": 0.9987138528682102,
+    "macro_precision": 0.9225245723753186,
+    "macro_recall": 0.8911308724948755,
+    "macro_f1": 0.8974611717071999,
+    "per_class": [
+      {
+        "label": "BENIGN",
+        "precision": 0.9999259947145903,
+        "recall": 0.9989530094419946,
+        "f1_score": 0.999439265270477,
+        "support": 419297
+      },
+      {
+        "label": "Bot",
+        "precision": 0.6988847583643123,
+        "recall": 0.9616368286445013,
+        "f1_score": 0.8094725511302476,
+        "support": 391
+      },
+      {
+        "label": "DDoS",
+        "precision": 0.9996876220226474,
+        "recall": 0.9999609420771003,
+        "f1_score": 0.9998242633706286,
+        "support": 25603
+      },
+      {
+        "label": "DoS GoldenEye",
+        "precision": 0.9917834702754954,
+        "recall": 0.997569275644142,
+        "f1_score": 0.9946679592825982,
+        "support": 2057
+      },
+      {
+        "label": "DoS Hulk",
+        "precision": 0.9977473574770404,
+        "recall": 0.9993636100665316,
+        "f1_score": 0.9985548297589456,
+        "support": 34570
+      },
+      {
+        "label": "DoS Slowhttptest",
+        "precision": 0.9886039886039886,
+        "recall": 0.9952198852772467,
+        "f1_score": 0.991900905192949,
+        "support": 1046
+      },
+      {
+        "label": "DoS slowloris",
+        "precision": 0.9925788497217068,
+        "recall": 0.9935004642525533,
+        "f1_score": 0.9930394431554525,
+        "support": 1077
+      },
+      {
+        "label": "FTP-Patator",
+        "precision": 0.9991575400168492,
+        "recall": 0.9991575400168492,
+        "f1_score": 0.9991575400168492,
+        "support": 1187
+      },
+      {
+        "label": "Heartbleed",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 2
+      },
+      {
+        "label": "Infiltration",
+        "precision": 1.0,
+        "recall": 0.7142857142857143,
+        "f1_score": 0.8333333333333334,
+        "support": 7
+      },
+      {
+        "label": "PortScan",
+        "precision": 0.9895884437176342,
+        "recall": 0.9994494604712618,
+        "f1_score": 0.9944945082034566,
+        "support": 18164
+      },
+      {
+        "label": "SSH-Patator",
+        "precision": 1.0,
+        "recall": 0.9984472049689441,
+        "f1_score": 0.9992229992229992,
+        "support": 644
+      },
+      {
+        "label": "Web Attack - Brute Force",
+        "precision": 0.7647058823529411,
+        "recall": 0.6632653061224489,
+        "f1_score": 0.7103825136612022,
+        "support": 294
+      },
+      {
+        "label": "Web Attack - Sql Injection",
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1_score": 0.6666666666666666,
+        "support": 4
+      },
+      {
+        "label": "Web Attack - XSS",
+        "precision": 0.4152046783625731,
+        "recall": 0.5461538461538461,
+        "f1_score": 0.4717607973421927,
+        "support": 130
+      }
+    ],
+    "confusion_matrix": {
+      "labels": [
+        "BENIGN",
+        "Bot",
+        "DDoS",
+        "DoS GoldenEye",
+        "DoS Hulk",
+        "DoS Slowhttptest",
+        "DoS slowloris",
+        "FTP-Patator",
+        "Heartbleed",
+        "Infiltration",
+        "PortScan",
+        "SSH-Patator",
+        "Web Attack - Brute Force",
+        "Web Attack - Sql Injection",
+        "Web Attack - XSS"
+      ],
+      "matrix": [
+        [
+          418858,
+          162,
+          8,
+          3,
+          68,
+          8,
+          5,
+          1,
+          0,
+          0,
+          182,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          15,
+          376,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          25602,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2052,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          13,
+          34548,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1041,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1070,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1186,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          18154,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          643,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          195,
+          0,
+          99
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          55,
+          0,
+          71
+        ]
+      ]
+    },
+    "comparison_models": {
+      "Random Forest": {
+        "path": "models/multiclass_random_forest.joblib",
+        "metrics": {
+          "accuracy": 0.9881817262767284,
+          "macro_precision": 0.6278646298800593,
+          "macro_recall": 0.9153744923002066,
+          "macro_f1": 0.6566281293299734,
+          "weighted_f1": 0.9923667663007252,
+          "class_precisions": [
+            0.9998140990200363,
+            0.3050039714058777,
+            0.9993356260747225,
+            0.9059665871121718,
+            0.9953918386274055,
+            0.9023957409050577,
+            0.9155787641427328,
+            0.9817578772802653,
+            0.006578947368421052,
+            0.0037425149700598802,
+            0.9901820974111453,
+            0.8780821917808219,
+            0.3937677053824363,
+            0.0023391812865497076,
+            0.13803230543318648
+          ],
+          "class_recalls": [
+            0.987657913126018,
+            0.9820971867007673,
+            0.9987501464672108,
+            0.9227029654837141,
+            0.9934914665895285,
+            0.9722753346080306,
+            0.9767873723305478,
+            0.9974726200505476,
+            1.0,
+            0.7142857142857143,
+            0.9938890112310064,
+            0.9953416149068323,
+            0.47278911564625853,
+            1.0,
+            0.7230769230769231
+          ],
+          "class_f1s": [
+            0.9936988299883863,
+            0.46545454545454545,
+            0.999042800492274,
+            0.9142581888246628,
+            0.9944407447085736,
+            0.9360331339162448,
+            0.9451931716082659,
+            0.9895528625156708,
+            0.013071895424836602,
+            0.007446016381236039,
+            0.9920320914386196,
+            0.9330422125181951,
+            0.4296754250386399,
+            0.004667444574095683,
+            0.2318125770653514
+          ],
+          "class_counts": [
+            419297.0,
+            391.0,
+            25603.0,
+            2057.0,
+            34570.0,
+            1046.0,
+            1077.0,
+            1187.0,
+            2.0,
+            7.0,
+            18164.0,
+            644.0,
+            294.0,
+            4.0,
+            130.0
+          ],
+          "train_time": 62.877238750457764
+        }
+      },
+      "Gradient Boosting": {
+        "path": "models/multiclass_gradient_boosting.joblib",
+        "metrics": {
+          "accuracy": 0.9611237866050314,
+          "macro_precision": 0.30574355695118133,
+          "macro_recall": 0.2899160424605079,
+          "macro_f1": 0.28891326730377853,
+          "weighted_f1": 0.9593572215773488,
+          "class_precisions": [
+            0.980627801837863,
+            0.0,
+            0.8253985084649913,
+            0.884871550903901,
+            0.9605507425742574,
+            0.0,
+            0.016891891891891893,
+            0.0053475935828877,
+            0.0,
+            0.0,
+            0.8935463460930085,
+            0.0,
+            0.0,
+            0.0,
+            0.01891891891891892
+          ],
+          "class_recalls": [
+            0.9839230903154565,
+            0.0,
+            0.9121196734757646,
+            0.4521147301895965,
+            0.8980329765692797,
+            0.0,
+            0.004642525533890436,
+            0.003369839932603201,
+            0.0,
+            0.0,
+            0.9329993393525655,
+            0.0,
+            0.0,
+            0.0,
+            0.16153846153846155
+          ],
+          "class_f1s": [
+            0.9822726823594676,
+            0.0,
+            0.8665949235564792,
+            0.5984555984555985,
+            0.9282403946778293,
+            0.0,
+            0.007283321194464675,
+            0.004134366925064599,
+            0.0,
+            0.0,
+            0.912846754645839,
+            0.0,
+            0.0,
+            0.0,
+            0.03387096774193549
+          ],
+          "class_counts": [
+            419297.0,
+            391.0,
+            25603.0,
+            2057.0,
+            34570.0,
+            1046.0,
+            1077.0,
+            1187.0,
+            2.0,
+            7.0,
+            18164.0,
+            644.0,
+            294.0,
+            4.0,
+            130.0
+          ],
+          "train_time": 66.29485297203064
+        }
+      }
+    }
+  },
+  "traffic": {
+    "model_name": "Random Forest",
+    "model_type": "LGBMRegressor",
+    "model_file": "network_traffic_forecaster.joblib",
+    "task": "Time-Series Regression (Next 1-Min Volume)",
+    "training_dataset": "CIC-IDS2017 1-Min Aggregated Train Split (2,060 intervals, 2017-07-03 08:10:00 to 2017-07-06 16:25:00)",
+    "evaluation_dataset": "CIC-IDS2017 1-Min Aggregated Held-Out Test Split (516 intervals, 2017-07-06 16:26:00 to 2017-07-07 16:59:00)",
+    "feature_count": 16,
+    "feature_names": [
+      "hour",
+      "minute",
+      "day_of_week",
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "lag_5",
+      "lag_10",
+      "rolling_mean_5",
+      "rolling_mean_10",
+      "rolling_std_10",
+      "Total_Packets",
+      "Flow_Count",
+      "Avg_Flow_Bytes",
+      "Avg_Flow_Packets",
+      "Attack_Percentage"
+    ],
+    "supported_outputs": [
+      "Next 1-Minute Network Traffic Volume (Bytes / MB)"
+    ],
+    "aggregation_interval": "1 minute",
+    "test_samples": 516,
+    "mae_bytes": 16555519.400508367,
+    "rmse_bytes": 56716206.930099964,
+    "mae_mb": 16.5555,
+    "rmse_mb": 56.7162,
+    "r2_score": 0.21244793849596444,
+    "actual_vs_predicted": [
+      {
+        "timestamp": "2017-07-06 16:26:00",
+        "actual_mb": 8.964,
+        "predicted_mb": 9.164,
+        "abs_error_mb": 0.2
+      },
+      {
+        "timestamp": "2017-07-06 16:27:00",
+        "actual_mb": 9.359,
+        "predicted_mb": 9.133,
+        "abs_error_mb": 0.226
+      },
+      {
+        "timestamp": "2017-07-06 16:28:00",
+        "actual_mb": 6.432,
+        "predicted_mb": 9.468,
+        "abs_error_mb": 3.036
+      },
+      {
+        "timestamp": "2017-07-06 16:29:00",
+        "actual_mb": 4.007,
+        "predicted_mb": 8.89,
+        "abs_error_mb": 4.883
+      },
+      {
+        "timestamp": "2017-07-06 16:30:00",
+        "actual_mb": 6.444,
+        "predicted_mb": 9.804,
+        "abs_error_mb": 3.361
+      },
+      {
+        "timestamp": "2017-07-06 16:31:00",
+        "actual_mb": 5.459,
+        "predicted_mb": 8.506,
+        "abs_error_mb": 3.047
+      },
+      {
+        "timestamp": "2017-07-06 16:32:00",
+        "actual_mb": 7.682,
+        "predicted_mb": 8.84,
+        "abs_error_mb": 1.158
+      },
+      {
+        "timestamp": "2017-07-06 16:33:00",
+        "actual_mb": 11.585,
+        "predicted_mb": 8.398,
+        "abs_error_mb": 3.187
+      },
+      {
+        "timestamp": "2017-07-06 16:34:00",
+        "actual_mb": 5.535,
+        "predicted_mb": 8.656,
+        "abs_error_mb": 3.121
+      },
+      {
+        "timestamp": "2017-07-06 16:35:00",
+        "actual_mb": 4.915,
+        "predicted_mb": 7.802,
+        "abs_error_mb": 2.887
+      },
+      {
+        "timestamp": "2017-07-06 16:36:00",
+        "actual_mb": 5.587,
+        "predicted_mb": 7.515,
+        "abs_error_mb": 1.928
+      },
+      {
+        "timestamp": "2017-07-06 16:37:00",
+        "actual_mb": 7.276,
+        "predicted_mb": 7.805,
+        "abs_error_mb": 0.528
+      },
+      {
+        "timestamp": "2017-07-06 16:38:00",
+        "actual_mb": 13.185,
+        "predicted_mb": 7.522,
+        "abs_error_mb": 5.663
+      },
+      {
+        "timestamp": "2017-07-06 16:39:00",
+        "actual_mb": 2.754,
+        "predicted_mb": 8.3,
+        "abs_error_mb": 5.546
+      },
+      {
+        "timestamp": "2017-07-06 16:40:00",
+        "actual_mb": 6.991,
+        "predicted_mb": 8.017,
+        "abs_error_mb": 1.025
+      },
+      {
+        "timestamp": "2017-07-06 16:41:00",
+        "actual_mb": 12.29,
+        "predicted_mb": 7.601,
+        "abs_error_mb": 4.69
+      },
+      {
+        "timestamp": "2017-07-06 16:42:00",
+        "actual_mb": 16.704,
+        "predicted_mb": 6.988,
+        "abs_error_mb": 9.716
+      },
+      {
+        "timestamp": "2017-07-06 16:43:00",
+        "actual_mb": 8.118,
+        "predicted_mb": 9.187,
+        "abs_error_mb": 1.069
+      },
+      {
+        "timestamp": "2017-07-06 16:44:00",
+        "actual_mb": 4.617,
+        "predicted_mb": 8.9,
+        "abs_error_mb": 4.283
+      },
+      {
+        "timestamp": "2017-07-06 16:45:00",
+        "actual_mb": 5.955,
+        "predicted_mb": 8.278,
+        "abs_error_mb": 2.323
+      },
+      {
+        "timestamp": "2017-07-06 16:46:00",
+        "actual_mb": 5.506,
+        "predicted_mb": 8.506,
+        "abs_error_mb": 3.0
+      },
+      {
+        "timestamp": "2017-07-06 16:47:00",
+        "actual_mb": 4.167,
+        "predicted_mb": 7.869,
+        "abs_error_mb": 3.702
+      },
+      {
+        "timestamp": "2017-07-06 16:48:00",
+        "actual_mb": 5.169,
+        "predicted_mb": 7.566,
+        "abs_error_mb": 2.396
+      },
+      {
+        "timestamp": "2017-07-06 16:49:00",
+        "actual_mb": 8.535,
+        "predicted_mb": 8.379,
+        "abs_error_mb": 0.156
+      },
+      {
+        "timestamp": "2017-07-06 16:50:00",
+        "actual_mb": 2.761,
+        "predicted_mb": 7.305,
+        "abs_error_mb": 4.544
+      },
+      {
+        "timestamp": "2017-07-06 16:51:00",
+        "actual_mb": 4.327,
+        "predicted_mb": 7.362,
+        "abs_error_mb": 3.035
+      },
+      {
+        "timestamp": "2017-07-06 16:52:00",
+        "actual_mb": 10.369,
+        "predicted_mb": 7.776,
+        "abs_error_mb": 2.593
+      },
+      {
+        "timestamp": "2017-07-06 16:53:00",
+        "actual_mb": 8.97,
+        "predicted_mb": 6.443,
+        "abs_error_mb": 2.526
+      },
+      {
+        "timestamp": "2017-07-06 16:54:00",
+        "actual_mb": 4.978,
+        "predicted_mb": 8.007,
+        "abs_error_mb": 3.03
+      },
+      {
+        "timestamp": "2017-07-06 16:55:00",
+        "actual_mb": 10.864,
+        "predicted_mb": 7.164,
+        "abs_error_mb": 3.7
+      },
+      {
+        "timestamp": "2017-07-06 16:56:00",
+        "actual_mb": 4.757,
+        "predicted_mb": 8.975,
+        "abs_error_mb": 4.218
+      },
+      {
+        "timestamp": "2017-07-06 16:57:00",
+        "actual_mb": 9.556,
+        "predicted_mb": 7.378,
+        "abs_error_mb": 2.177
+      },
+      {
+        "timestamp": "2017-07-06 16:58:00",
+        "actual_mb": 2.57,
+        "predicted_mb": 8.049,
+        "abs_error_mb": 5.479
+      },
+      {
+        "timestamp": "2017-07-06 16:59:00",
+        "actual_mb": 0.0,
+        "predicted_mb": 7.778,
+        "abs_error_mb": 7.778
+      },
+      {
+        "timestamp": "2017-07-06 17:00:00",
+        "actual_mb": 6.12,
+        "predicted_mb": 45.875,
+        "abs_error_mb": 39.756
+      },
+      {
+        "timestamp": "2017-07-07 08:00:00",
+        "actual_mb": 21.853,
+        "predicted_mb": 65.259,
+        "abs_error_mb": 43.406
+      },
+      {
+        "timestamp": "2017-07-07 08:01:00",
+        "actual_mb": 8.496,
+        "predicted_mb": 32.004,
+        "abs_error_mb": 23.507
+      },
+      {
+        "timestamp": "2017-07-07 08:02:00",
+        "actual_mb": 11.72,
+        "predicted_mb": 34.562,
+        "abs_error_mb": 22.842
+      },
+      {
+        "timestamp": "2017-07-07 08:03:00",
+        "actual_mb": 107.226,
+        "predicted_mb": 31.892,
+        "abs_error_mb": 75.334
+      },
+      {
+        "timestamp": "2017-07-07 08:04:00",
+        "actual_mb": 6.04,
+        "predicted_mb": 45.144,
+        "abs_error_mb": 39.104
+      },
+      {
+        "timestamp": "2017-07-07 08:05:00",
+        "actual_mb": 31.979,
+        "predicted_mb": 35.317,
+        "abs_error_mb": 3.338
+      },
+      {
+        "timestamp": "2017-07-07 08:06:00",
+        "actual_mb": 4.544,
+        "predicted_mb": 57.188,
+        "abs_error_mb": 52.644
+      },
+      {
+        "timestamp": "2017-07-07 08:07:00",
+        "actual_mb": 5.861,
+        "predicted_mb": 39.121,
+        "abs_error_mb": 33.26
+      },
+      {
+        "timestamp": "2017-07-07 08:08:00",
+        "actual_mb": 59.128,
+        "predicted_mb": 52.871,
+        "abs_error_mb": 6.256
+      },
+      {
+        "timestamp": "2017-07-07 08:09:00",
+        "actual_mb": 36.388,
+        "predicted_mb": 58.393,
+        "abs_error_mb": 22.005
+      },
+      {
+        "timestamp": "2017-07-07 08:10:00",
+        "actual_mb": 11.597,
+        "predicted_mb": 38.628,
+        "abs_error_mb": 27.031
+      },
+      {
+        "timestamp": "2017-07-07 08:11:00",
+        "actual_mb": 487.53,
+        "predicted_mb": 46.726,
+        "abs_error_mb": 440.803
+      },
+      {
+        "timestamp": "2017-07-07 08:12:00",
+        "actual_mb": 6.202,
+        "predicted_mb": 114.545,
+        "abs_error_mb": 108.344
+      },
+      {
+        "timestamp": "2017-07-07 08:13:00",
+        "actual_mb": 581.418,
+        "predicted_mb": 249.552,
+        "abs_error_mb": 331.867
+      },
+      {
+        "timestamp": "2017-07-07 08:14:00",
+        "actual_mb": 630.18,
+        "predicted_mb": 173.996,
+        "abs_error_mb": 456.183
+      },
+      {
+        "timestamp": "2017-07-07 08:15:00",
+        "actual_mb": 7.34,
+        "predicted_mb": 347.452,
+        "abs_error_mb": 340.112
+      },
+      {
+        "timestamp": "2017-07-07 08:16:00",
+        "actual_mb": 609.851,
+        "predicted_mb": 333.872,
+        "abs_error_mb": 275.979
+      },
+      {
+        "timestamp": "2017-07-07 08:17:00",
+        "actual_mb": 585.346,
+        "predicted_mb": 210.788,
+        "abs_error_mb": 374.558
+      },
+      {
+        "timestamp": "2017-07-07 08:18:00",
+        "actual_mb": 6.225,
+        "predicted_mb": 335.247,
+        "abs_error_mb": 329.023
+      },
+      {
+        "timestamp": "2017-07-07 08:19:00",
+        "actual_mb": 6.112,
+        "predicted_mb": 323.846,
+        "abs_error_mb": 317.734
+      },
+      {
+        "timestamp": "2017-07-07 08:20:00",
+        "actual_mb": 2.232,
+        "predicted_mb": 150.774,
+        "abs_error_mb": 148.542
+      },
+      {
+        "timestamp": "2017-07-07 08:21:00",
+        "actual_mb": 6.171,
+        "predicted_mb": 150.662,
+        "abs_error_mb": 144.491
+      },
+      {
+        "timestamp": "2017-07-07 08:22:00",
+        "actual_mb": 229.643,
+        "predicted_mb": 99.817,
+        "abs_error_mb": 129.826
+      },
+      {
+        "timestamp": "2017-07-07 08:23:00",
+        "actual_mb": 4.475,
+        "predicted_mb": 79.819,
+        "abs_error_mb": 75.344
+      },
+      {
+        "timestamp": "2017-07-07 08:24:00",
+        "actual_mb": 5.014,
+        "predicted_mb": 53.637,
+        "abs_error_mb": 48.623
+      },
+      {
+        "timestamp": "2017-07-07 08:25:00",
+        "actual_mb": 4.207,
+        "predicted_mb": 46.133,
+        "abs_error_mb": 41.926
+      },
+      {
+        "timestamp": "2017-07-07 08:26:00",
+        "actual_mb": 4.14,
+        "predicted_mb": 47.483,
+        "abs_error_mb": 43.344
+      },
+      {
+        "timestamp": "2017-07-07 08:27:00",
+        "actual_mb": 4.71,
+        "predicted_mb": 45.406,
+        "abs_error_mb": 40.695
+      },
+      {
+        "timestamp": "2017-07-07 08:28:00",
+        "actual_mb": 15.444,
+        "predicted_mb": 34.794,
+        "abs_error_mb": 19.349
+      },
+      {
+        "timestamp": "2017-07-07 08:29:00",
+        "actual_mb": 640.54,
+        "predicted_mb": 26.034,
+        "abs_error_mb": 614.505
+      },
+      {
+        "timestamp": "2017-07-07 08:30:00",
+        "actual_mb": 15.077,
+        "predicted_mb": 81.666,
+        "abs_error_mb": 66.589
+      },
+      {
+        "timestamp": "2017-07-07 08:31:00",
+        "actual_mb": 4.198,
+        "predicted_mb": 247.899,
+        "abs_error_mb": 243.701
+      },
+      {
+        "timestamp": "2017-07-07 08:32:00",
+        "actual_mb": 4.08,
+        "predicted_mb": 89.5,
+        "abs_error_mb": 85.42
+      },
+      {
+        "timestamp": "2017-07-07 08:33:00",
+        "actual_mb": 5.088,
+        "predicted_mb": 55.128,
+        "abs_error_mb": 50.04
+      },
+      {
+        "timestamp": "2017-07-07 08:34:00",
+        "actual_mb": 2.036,
+        "predicted_mb": 60.65,
+        "abs_error_mb": 58.614
+      },
+      {
+        "timestamp": "2017-07-07 08:35:00",
+        "actual_mb": 2.74,
+        "predicted_mb": 51.096,
+        "abs_error_mb": 48.357
+      },
+      {
+        "timestamp": "2017-07-07 08:36:00",
+        "actual_mb": 2.903,
+        "predicted_mb": 51.456,
+        "abs_error_mb": 48.552
+      },
+      {
+        "timestamp": "2017-07-07 08:37:00",
+        "actual_mb": 12.673,
+        "predicted_mb": 23.375,
+        "abs_error_mb": 10.702
+      },
+      {
+        "timestamp": "2017-07-07 08:38:00",
+        "actual_mb": 9.1,
+        "predicted_mb": 31.224,
+        "abs_error_mb": 22.124
+      },
+      {
+        "timestamp": "2017-07-07 08:39:00",
+        "actual_mb": 6.53,
+        "predicted_mb": 23.333,
+        "abs_error_mb": 16.803
+      },
+      {
+        "timestamp": "2017-07-07 08:40:00",
+        "actual_mb": 6.942,
+        "predicted_mb": 16.948,
+        "abs_error_mb": 10.007
+      },
+      {
+        "timestamp": "2017-07-07 08:41:00",
+        "actual_mb": 1.265,
+        "predicted_mb": 16.976,
+        "abs_error_mb": 15.711
+      },
+      {
+        "timestamp": "2017-07-07 08:42:00",
+        "actual_mb": 3.768,
+        "predicted_mb": 16.171,
+        "abs_error_mb": 12.403
+      },
+      {
+        "timestamp": "2017-07-07 08:43:00",
+        "actual_mb": 7.42,
+        "predicted_mb": 38.59,
+        "abs_error_mb": 31.17
+      },
+      {
+        "timestamp": "2017-07-07 08:44:00",
+        "actual_mb": 6.893,
+        "predicted_mb": 24.725,
+        "abs_error_mb": 17.832
+      },
+      {
+        "timestamp": "2017-07-07 08:45:00",
+        "actual_mb": 2.621,
+        "predicted_mb": 13.006,
+        "abs_error_mb": 10.386
+      },
+      {
+        "timestamp": "2017-07-07 08:46:00",
+        "actual_mb": 6.292,
+        "predicted_mb": 13.451,
+        "abs_error_mb": 7.159
+      },
+      {
+        "timestamp": "2017-07-07 08:47:00",
+        "actual_mb": 1.272,
+        "predicted_mb": 20.999,
+        "abs_error_mb": 19.727
+      },
+      {
+        "timestamp": "2017-07-07 08:48:00",
+        "actual_mb": 0.852,
+        "predicted_mb": 16.171,
+        "abs_error_mb": 15.319
+      },
+      {
+        "timestamp": "2017-07-07 08:49:00",
+        "actual_mb": 3.556,
+        "predicted_mb": 17.667,
+        "abs_error_mb": 14.11
+      },
+      {
+        "timestamp": "2017-07-07 08:50:00",
+        "actual_mb": 5.194,
+        "predicted_mb": 26.073,
+        "abs_error_mb": 20.879
+      },
+      {
+        "timestamp": "2017-07-07 08:51:00",
+        "actual_mb": 4.804,
+        "predicted_mb": 22.681,
+        "abs_error_mb": 17.877
+      },
+      {
+        "timestamp": "2017-07-07 08:52:00",
+        "actual_mb": 4.765,
+        "predicted_mb": 18.118,
+        "abs_error_mb": 13.353
+      },
+      {
+        "timestamp": "2017-07-07 08:53:00",
+        "actual_mb": 4.056,
+        "predicted_mb": 25.283,
+        "abs_error_mb": 21.227
+      },
+      {
+        "timestamp": "2017-07-07 08:54:00",
+        "actual_mb": 4.631,
+        "predicted_mb": 23.789,
+        "abs_error_mb": 19.158
+      },
+      {
+        "timestamp": "2017-07-07 08:55:00",
+        "actual_mb": 3.392,
+        "predicted_mb": 21.096,
+        "abs_error_mb": 17.704
+      },
+      {
+        "timestamp": "2017-07-07 08:56:00",
+        "actual_mb": 2.0,
+        "predicted_mb": 15.497,
+        "abs_error_mb": 13.497
+      },
+      {
+        "timestamp": "2017-07-07 08:57:00",
+        "actual_mb": 4.691,
+        "predicted_mb": 25.239,
+        "abs_error_mb": 20.548
+      },
+      {
+        "timestamp": "2017-07-07 08:58:00",
+        "actual_mb": 8.0,
+        "predicted_mb": 22.899,
+        "abs_error_mb": 14.9
+      },
+      {
+        "timestamp": "2017-07-07 08:59:00",
+        "actual_mb": 2.045,
+        "predicted_mb": 19.907,
+        "abs_error_mb": 17.862
+      },
+      {
+        "timestamp": "2017-07-07 09:00:00",
+        "actual_mb": 3.017,
+        "predicted_mb": 27.747,
+        "abs_error_mb": 24.73
+      },
+      {
+        "timestamp": "2017-07-07 09:01:00",
+        "actual_mb": 1.814,
+        "predicted_mb": 6.464,
+        "abs_error_mb": 4.65
+      },
+      {
+        "timestamp": "2017-07-07 09:02:00",
+        "actual_mb": 13.154,
+        "predicted_mb": 4.851,
+        "abs_error_mb": 8.304
+      },
+      {
+        "timestamp": "2017-07-07 09:03:00",
+        "actual_mb": 3.282,
+        "predicted_mb": 6.74,
+        "abs_error_mb": 3.458
+      },
+      {
+        "timestamp": "2017-07-07 09:04:00",
+        "actual_mb": 11.366,
+        "predicted_mb": 6.099,
+        "abs_error_mb": 5.267
+      },
+      {
+        "timestamp": "2017-07-07 09:05:00",
+        "actual_mb": 8.336,
+        "predicted_mb": 7.822,
+        "abs_error_mb": 0.515
+      },
+      {
+        "timestamp": "2017-07-07 09:06:00",
+        "actual_mb": 2.582,
+        "predicted_mb": 7.155,
+        "abs_error_mb": 4.572
+      },
+      {
+        "timestamp": "2017-07-07 09:07:00",
+        "actual_mb": 6.477,
+        "predicted_mb": 12.0,
+        "abs_error_mb": 5.524
+      },
+      {
+        "timestamp": "2017-07-07 09:08:00",
+        "actual_mb": 2.631,
+        "predicted_mb": 9.823,
+        "abs_error_mb": 7.192
+      },
+      {
+        "timestamp": "2017-07-07 09:09:00",
+        "actual_mb": 27.242,
+        "predicted_mb": 6.211,
+        "abs_error_mb": 21.031
+      },
+      {
+        "timestamp": "2017-07-07 09:10:00",
+        "actual_mb": 3.882,
+        "predicted_mb": 8.85,
+        "abs_error_mb": 4.968
+      },
+      {
+        "timestamp": "2017-07-07 09:11:00",
+        "actual_mb": 4.126,
+        "predicted_mb": 6.763,
+        "abs_error_mb": 2.637
+      },
+      {
+        "timestamp": "2017-07-07 09:12:00",
+        "actual_mb": 4.471,
+        "predicted_mb": 7.16,
+        "abs_error_mb": 2.689
+      },
+      {
+        "timestamp": "2017-07-07 09:13:00",
+        "actual_mb": 19.574,
+        "predicted_mb": 8.449,
+        "abs_error_mb": 11.125
+      },
+      {
+        "timestamp": "2017-07-07 09:14:00",
+        "actual_mb": 6.791,
+        "predicted_mb": 8.857,
+        "abs_error_mb": 2.066
+      },
+      {
+        "timestamp": "2017-07-07 09:15:00",
+        "actual_mb": 6.163,
+        "predicted_mb": 8.487,
+        "abs_error_mb": 2.325
+      },
+      {
+        "timestamp": "2017-07-07 09:16:00",
+        "actual_mb": 2.21,
+        "predicted_mb": 8.127,
+        "abs_error_mb": 5.917
+      },
+      {
+        "timestamp": "2017-07-07 09:17:00",
+        "actual_mb": 13.244,
+        "predicted_mb": 8.757,
+        "abs_error_mb": 4.487
+      },
+      {
+        "timestamp": "2017-07-07 09:18:00",
+        "actual_mb": 20.069,
+        "predicted_mb": 8.746,
+        "abs_error_mb": 11.323
+      },
+      {
+        "timestamp": "2017-07-07 09:19:00",
+        "actual_mb": 43.18,
+        "predicted_mb": 11.964,
+        "abs_error_mb": 31.216
+      },
+      {
+        "timestamp": "2017-07-07 09:20:00",
+        "actual_mb": 6.328,
+        "predicted_mb": 17.021,
+        "abs_error_mb": 10.693
+      },
+      {
+        "timestamp": "2017-07-07 09:21:00",
+        "actual_mb": 2.363,
+        "predicted_mb": 14.244,
+        "abs_error_mb": 11.881
+      },
+      {
+        "timestamp": "2017-07-07 09:22:00",
+        "actual_mb": 10.588,
+        "predicted_mb": 13.702,
+        "abs_error_mb": 3.114
+      },
+      {
+        "timestamp": "2017-07-07 09:23:00",
+        "actual_mb": 22.454,
+        "predicted_mb": 18.075,
+        "abs_error_mb": 4.379
+      },
+      {
+        "timestamp": "2017-07-07 09:24:00",
+        "actual_mb": 25.0,
+        "predicted_mb": 11.907,
+        "abs_error_mb": 13.093
+      },
+      {
+        "timestamp": "2017-07-07 09:25:00",
+        "actual_mb": 2.976,
+        "predicted_mb": 14.03,
+        "abs_error_mb": 11.054
+      },
+      {
+        "timestamp": "2017-07-07 09:26:00",
+        "actual_mb": 54.555,
+        "predicted_mb": 10.648,
+        "abs_error_mb": 43.907
+      },
+      {
+        "timestamp": "2017-07-07 09:27:00",
+        "actual_mb": 8.284,
+        "predicted_mb": 16.199,
+        "abs_error_mb": 7.916
+      },
+      {
+        "timestamp": "2017-07-07 09:28:00",
+        "actual_mb": 2.829,
+        "predicted_mb": 14.207,
+        "abs_error_mb": 11.378
+      },
+      {
+        "timestamp": "2017-07-07 09:29:00",
+        "actual_mb": 74.53,
+        "predicted_mb": 10.767,
+        "abs_error_mb": 63.763
+      },
+      {
+        "timestamp": "2017-07-07 09:30:00",
+        "actual_mb": 13.998,
+        "predicted_mb": 18.074,
+        "abs_error_mb": 4.077
+      },
+      {
+        "timestamp": "2017-07-07 09:31:00",
+        "actual_mb": 78.335,
+        "predicted_mb": 14.094,
+        "abs_error_mb": 64.241
+      },
+      {
+        "timestamp": "2017-07-07 09:32:00",
+        "actual_mb": 7.727,
+        "predicted_mb": 18.137,
+        "abs_error_mb": 10.41
+      },
+      {
+        "timestamp": "2017-07-07 09:33:00",
+        "actual_mb": 5.097,
+        "predicted_mb": 21.154,
+        "abs_error_mb": 16.057
+      },
+      {
+        "timestamp": "2017-07-07 09:34:00",
+        "actual_mb": 2.56,
+        "predicted_mb": 17.385,
+        "abs_error_mb": 14.825
+      },
+      {
+        "timestamp": "2017-07-07 09:35:00",
+        "actual_mb": 6.57,
+        "predicted_mb": 16.929,
+        "abs_error_mb": 10.359
+      },
+      {
+        "timestamp": "2017-07-07 09:36:00",
+        "actual_mb": 2.313,
+        "predicted_mb": 13.525,
+        "abs_error_mb": 11.212
+      },
+      {
+        "timestamp": "2017-07-07 09:37:00",
+        "actual_mb": 1.466,
+        "predicted_mb": 19.04,
+        "abs_error_mb": 17.574
+      },
+      {
+        "timestamp": "2017-07-07 09:38:00",
+        "actual_mb": 1.583,
+        "predicted_mb": 14.741,
+        "abs_error_mb": 13.157
+      },
+      {
+        "timestamp": "2017-07-07 09:39:00",
+        "actual_mb": 4.192,
+        "predicted_mb": 6.47,
+        "abs_error_mb": 2.278
+      },
+      {
+        "timestamp": "2017-07-07 09:40:00",
+        "actual_mb": 10.212,
+        "predicted_mb": 11.54,
+        "abs_error_mb": 1.328
+      },
+      {
+        "timestamp": "2017-07-07 09:41:00",
+        "actual_mb": 2.719,
+        "predicted_mb": 11.592,
+        "abs_error_mb": 8.872
+      },
+      {
+        "timestamp": "2017-07-07 09:42:00",
+        "actual_mb": 1.628,
+        "predicted_mb": 4.602,
+        "abs_error_mb": 2.974
+      },
+      {
+        "timestamp": "2017-07-07 09:43:00",
+        "actual_mb": 2.832,
+        "predicted_mb": 4.454,
+        "abs_error_mb": 1.623
+      },
+      {
+        "timestamp": "2017-07-07 09:44:00",
+        "actual_mb": 22.875,
+        "predicted_mb": 5.406,
+        "abs_error_mb": 17.47
+      },
+      {
+        "timestamp": "2017-07-07 09:45:00",
+        "actual_mb": 2.836,
+        "predicted_mb": 6.416,
+        "abs_error_mb": 3.58
+      },
+      {
+        "timestamp": "2017-07-07 09:46:00",
+        "actual_mb": 3.584,
+        "predicted_mb": 5.779,
+        "abs_error_mb": 2.195
+      },
+      {
+        "timestamp": "2017-07-07 09:47:00",
+        "actual_mb": 7.203,
+        "predicted_mb": 5.974,
+        "abs_error_mb": 1.229
+      },
+      {
+        "timestamp": "2017-07-07 09:48:00",
+        "actual_mb": 0.959,
+        "predicted_mb": 5.232,
+        "abs_error_mb": 4.273
+      },
+      {
+        "timestamp": "2017-07-07 09:49:00",
+        "actual_mb": 7.607,
+        "predicted_mb": 5.849,
+        "abs_error_mb": 1.758
+      },
+      {
+        "timestamp": "2017-07-07 09:50:00",
+        "actual_mb": 1.732,
+        "predicted_mb": 9.022,
+        "abs_error_mb": 7.29
+      },
+      {
+        "timestamp": "2017-07-07 09:51:00",
+        "actual_mb": 4.152,
+        "predicted_mb": 4.005,
+        "abs_error_mb": 0.147
+      },
+      {
+        "timestamp": "2017-07-07 09:52:00",
+        "actual_mb": 1.576,
+        "predicted_mb": 7.225,
+        "abs_error_mb": 5.649
+      },
+      {
+        "timestamp": "2017-07-07 09:53:00",
+        "actual_mb": 18.832,
+        "predicted_mb": 4.975,
+        "abs_error_mb": 13.858
+      },
+      {
+        "timestamp": "2017-07-07 09:54:00",
+        "actual_mb": 2.304,
+        "predicted_mb": 8.386,
+        "abs_error_mb": 6.082
+      },
+      {
+        "timestamp": "2017-07-07 09:55:00",
+        "actual_mb": 12.971,
+        "predicted_mb": 5.923,
+        "abs_error_mb": 7.048
+      },
+      {
+        "timestamp": "2017-07-07 09:56:00",
+        "actual_mb": 5.378,
+        "predicted_mb": 14.619,
+        "abs_error_mb": 9.24
+      },
+      {
+        "timestamp": "2017-07-07 09:57:00",
+        "actual_mb": 14.026,
+        "predicted_mb": 13.287,
+        "abs_error_mb": 0.739
+      },
+      {
+        "timestamp": "2017-07-07 09:58:00",
+        "actual_mb": 3.222,
+        "predicted_mb": 8.204,
+        "abs_error_mb": 4.982
+      },
+      {
+        "timestamp": "2017-07-07 09:59:00",
+        "actual_mb": 0.722,
+        "predicted_mb": 6.954,
+        "abs_error_mb": 6.232
+      },
+      {
+        "timestamp": "2017-07-07 10:00:00",
+        "actual_mb": 2.742,
+        "predicted_mb": 29.169,
+        "abs_error_mb": 26.427
+      },
+      {
+        "timestamp": "2017-07-07 10:01:00",
+        "actual_mb": 3.056,
+        "predicted_mb": 11.47,
+        "abs_error_mb": 8.414
+      },
+      {
+        "timestamp": "2017-07-07 10:02:00",
+        "actual_mb": 4.326,
+        "predicted_mb": 7.18,
+        "abs_error_mb": 2.853
+      },
+      {
+        "timestamp": "2017-07-07 10:03:00",
+        "actual_mb": 5.164,
+        "predicted_mb": 5.563,
+        "abs_error_mb": 0.399
+      },
+      {
+        "timestamp": "2017-07-07 10:04:00",
+        "actual_mb": 1.145,
+        "predicted_mb": 6.159,
+        "abs_error_mb": 5.014
+      },
+      {
+        "timestamp": "2017-07-07 10:05:00",
+        "actual_mb": 3.938,
+        "predicted_mb": 5.868,
+        "abs_error_mb": 1.931
+      },
+      {
+        "timestamp": "2017-07-07 10:06:00",
+        "actual_mb": 1.243,
+        "predicted_mb": 5.884,
+        "abs_error_mb": 4.641
+      },
+      {
+        "timestamp": "2017-07-07 10:07:00",
+        "actual_mb": 0.761,
+        "predicted_mb": 9.522,
+        "abs_error_mb": 8.761
+      },
+      {
+        "timestamp": "2017-07-07 10:08:00",
+        "actual_mb": 3.961,
+        "predicted_mb": 9.801,
+        "abs_error_mb": 5.84
+      },
+      {
+        "timestamp": "2017-07-07 10:09:00",
+        "actual_mb": 20.666,
+        "predicted_mb": 3.948,
+        "abs_error_mb": 16.718
+      },
+      {
+        "timestamp": "2017-07-07 10:10:00",
+        "actual_mb": 0.934,
+        "predicted_mb": 4.302,
+        "abs_error_mb": 3.369
+      },
+      {
+        "timestamp": "2017-07-07 10:11:00",
+        "actual_mb": 3.853,
+        "predicted_mb": 6.982,
+        "abs_error_mb": 3.129
+      },
+      {
+        "timestamp": "2017-07-07 10:12:00",
+        "actual_mb": 2.283,
+        "predicted_mb": 11.034,
+        "abs_error_mb": 8.751
+      },
+      {
+        "timestamp": "2017-07-07 10:13:00",
+        "actual_mb": 0.909,
+        "predicted_mb": 4.933,
+        "abs_error_mb": 4.024
+      },
+      {
+        "timestamp": "2017-07-07 10:14:00",
+        "actual_mb": 1.64,
+        "predicted_mb": 5.686,
+        "abs_error_mb": 4.045
+      },
+      {
+        "timestamp": "2017-07-07 10:15:00",
+        "actual_mb": 8.619,
+        "predicted_mb": 4.017,
+        "abs_error_mb": 4.602
+      },
+      {
+        "timestamp": "2017-07-07 10:16:00",
+        "actual_mb": 2.792,
+        "predicted_mb": 4.347,
+        "abs_error_mb": 1.555
+      },
+      {
+        "timestamp": "2017-07-07 10:17:00",
+        "actual_mb": 1.324,
+        "predicted_mb": 3.733,
+        "abs_error_mb": 2.41
+      },
+      {
+        "timestamp": "2017-07-07 10:18:00",
+        "actual_mb": 4.526,
+        "predicted_mb": 4.537,
+        "abs_error_mb": 0.011
+      },
+      {
+        "timestamp": "2017-07-07 10:19:00",
+        "actual_mb": 7.411,
+        "predicted_mb": 6.17,
+        "abs_error_mb": 1.242
+      },
+      {
+        "timestamp": "2017-07-07 10:20:00",
+        "actual_mb": 4.94,
+        "predicted_mb": 5.875,
+        "abs_error_mb": 0.935
+      },
+      {
+        "timestamp": "2017-07-07 10:21:00",
+        "actual_mb": 2.137,
+        "predicted_mb": 5.288,
+        "abs_error_mb": 3.151
+      },
+      {
+        "timestamp": "2017-07-07 10:22:00",
+        "actual_mb": 12.074,
+        "predicted_mb": 4.879,
+        "abs_error_mb": 7.195
+      },
+      {
+        "timestamp": "2017-07-07 10:23:00",
+        "actual_mb": 8.718,
+        "predicted_mb": 9.409,
+        "abs_error_mb": 0.691
+      },
+      {
+        "timestamp": "2017-07-07 10:24:00",
+        "actual_mb": 3.519,
+        "predicted_mb": 7.271,
+        "abs_error_mb": 3.752
+      },
+      {
+        "timestamp": "2017-07-07 10:25:00",
+        "actual_mb": 4.116,
+        "predicted_mb": 7.157,
+        "abs_error_mb": 3.04
+      },
+      {
+        "timestamp": "2017-07-07 10:26:00",
+        "actual_mb": 2.072,
+        "predicted_mb": 8.288,
+        "abs_error_mb": 6.215
+      },
+      {
+        "timestamp": "2017-07-07 10:27:00",
+        "actual_mb": 1.964,
+        "predicted_mb": 7.054,
+        "abs_error_mb": 5.089
+      },
+      {
+        "timestamp": "2017-07-07 10:28:00",
+        "actual_mb": 2.827,
+        "predicted_mb": 5.375,
+        "abs_error_mb": 2.548
+      },
+      {
+        "timestamp": "2017-07-07 10:29:00",
+        "actual_mb": 6.127,
+        "predicted_mb": 5.187,
+        "abs_error_mb": 0.94
+      },
+      {
+        "timestamp": "2017-07-07 10:30:00",
+        "actual_mb": 6.035,
+        "predicted_mb": 5.298,
+        "abs_error_mb": 0.737
+      },
+      {
+        "timestamp": "2017-07-07 10:31:00",
+        "actual_mb": 11.881,
+        "predicted_mb": 5.12,
+        "abs_error_mb": 6.761
+      },
+      {
+        "timestamp": "2017-07-07 10:32:00",
+        "actual_mb": 4.743,
+        "predicted_mb": 8.125,
+        "abs_error_mb": 3.383
+      },
+      {
+        "timestamp": "2017-07-07 10:33:00",
+        "actual_mb": 13.22,
+        "predicted_mb": 9.172,
+        "abs_error_mb": 4.048
+      },
+      {
+        "timestamp": "2017-07-07 10:34:00",
+        "actual_mb": 6.134,
+        "predicted_mb": 7.328,
+        "abs_error_mb": 1.194
+      },
+      {
+        "timestamp": "2017-07-07 10:35:00",
+        "actual_mb": 3.578,
+        "predicted_mb": 7.729,
+        "abs_error_mb": 4.151
+      },
+      {
+        "timestamp": "2017-07-07 10:36:00",
+        "actual_mb": 6.048,
+        "predicted_mb": 7.05,
+        "abs_error_mb": 1.002
+      },
+      {
+        "timestamp": "2017-07-07 10:37:00",
+        "actual_mb": 8.005,
+        "predicted_mb": 7.794,
+        "abs_error_mb": 0.211
+      },
+      {
+        "timestamp": "2017-07-07 10:38:00",
+        "actual_mb": 2.793,
+        "predicted_mb": 7.149,
+        "abs_error_mb": 4.356
+      },
+      {
+        "timestamp": "2017-07-07 10:39:00",
+        "actual_mb": 2.899,
+        "predicted_mb": 7.885,
+        "abs_error_mb": 4.985
+      },
+      {
+        "timestamp": "2017-07-07 10:40:00",
+        "actual_mb": 3.938,
+        "predicted_mb": 8.375,
+        "abs_error_mb": 4.437
+      },
+      {
+        "timestamp": "2017-07-07 10:41:00",
+        "actual_mb": 2.115,
+        "predicted_mb": 7.392,
+        "abs_error_mb": 5.278
+      },
+      {
+        "timestamp": "2017-07-07 10:42:00",
+        "actual_mb": 1.403,
+        "predicted_mb": 5.178,
+        "abs_error_mb": 3.775
+      },
+      {
+        "timestamp": "2017-07-07 10:43:00",
+        "actual_mb": 4.309,
+        "predicted_mb": 4.798,
+        "abs_error_mb": 0.488
+      },
+      {
+        "timestamp": "2017-07-07 10:44:00",
+        "actual_mb": 0.656,
+        "predicted_mb": 4.603,
+        "abs_error_mb": 3.947
+      },
+      {
+        "timestamp": "2017-07-07 10:45:00",
+        "actual_mb": 8.011,
+        "predicted_mb": 3.149,
+        "abs_error_mb": 4.863
+      },
+      {
+        "timestamp": "2017-07-07 10:46:00",
+        "actual_mb": 3.163,
+        "predicted_mb": 6.432,
+        "abs_error_mb": 3.269
+      },
+      {
+        "timestamp": "2017-07-07 10:47:00",
+        "actual_mb": 2.143,
+        "predicted_mb": 4.146,
+        "abs_error_mb": 2.002
+      },
+      {
+        "timestamp": "2017-07-07 10:48:00",
+        "actual_mb": 4.325,
+        "predicted_mb": 4.296,
+        "abs_error_mb": 0.029
+      },
+      {
+        "timestamp": "2017-07-07 10:49:00",
+        "actual_mb": 4.731,
+        "predicted_mb": 4.655,
+        "abs_error_mb": 0.076
+      },
+      {
+        "timestamp": "2017-07-07 10:50:00",
+        "actual_mb": 2.166,
+        "predicted_mb": 6.295,
+        "abs_error_mb": 4.13
+      },
+      {
+        "timestamp": "2017-07-07 10:51:00",
+        "actual_mb": 3.774,
+        "predicted_mb": 10.851,
+        "abs_error_mb": 7.077
+      },
+      {
+        "timestamp": "2017-07-07 10:52:00",
+        "actual_mb": 7.463,
+        "predicted_mb": 4.839,
+        "abs_error_mb": 2.625
+      },
+      {
+        "timestamp": "2017-07-07 10:53:00",
+        "actual_mb": 12.352,
+        "predicted_mb": 5.311,
+        "abs_error_mb": 7.04
+      },
+      {
+        "timestamp": "2017-07-07 10:54:00",
+        "actual_mb": 1.046,
+        "predicted_mb": 6.47,
+        "abs_error_mb": 5.424
+      },
+      {
+        "timestamp": "2017-07-07 10:55:00",
+        "actual_mb": 4.238,
+        "predicted_mb": 4.966,
+        "abs_error_mb": 0.728
+      },
+      {
+        "timestamp": "2017-07-07 10:56:00",
+        "actual_mb": 5.834,
+        "predicted_mb": 12.139,
+        "abs_error_mb": 6.305
+      },
+      {
+        "timestamp": "2017-07-07 10:57:00",
+        "actual_mb": 7.146,
+        "predicted_mb": 6.644,
+        "abs_error_mb": 0.502
+      },
+      {
+        "timestamp": "2017-07-07 10:58:00",
+        "actual_mb": 5.491,
+        "predicted_mb": 6.553,
+        "abs_error_mb": 1.061
+      },
+      {
+        "timestamp": "2017-07-07 10:59:00",
+        "actual_mb": 0.876,
+        "predicted_mb": 7.149,
+        "abs_error_mb": 6.273
+      },
+      {
+        "timestamp": "2017-07-07 11:00:00",
+        "actual_mb": 6.256,
+        "predicted_mb": 28.677,
+        "abs_error_mb": 22.421
+      },
+      {
+        "timestamp": "2017-07-07 11:01:00",
+        "actual_mb": 4.078,
+        "predicted_mb": 12.719,
+        "abs_error_mb": 8.642
+      },
+      {
+        "timestamp": "2017-07-07 11:02:00",
+        "actual_mb": 5.636,
+        "predicted_mb": 13.528,
+        "abs_error_mb": 7.892
+      },
+      {
+        "timestamp": "2017-07-07 11:03:00",
+        "actual_mb": 2.362,
+        "predicted_mb": 8.417,
+        "abs_error_mb": 6.055
+      },
+      {
+        "timestamp": "2017-07-07 11:04:00",
+        "actual_mb": 0.702,
+        "predicted_mb": 10.566,
+        "abs_error_mb": 9.864
+      },
+      {
+        "timestamp": "2017-07-07 11:05:00",
+        "actual_mb": 9.934,
+        "predicted_mb": 5.348,
+        "abs_error_mb": 4.587
+      },
+      {
+        "timestamp": "2017-07-07 11:06:00",
+        "actual_mb": 5.951,
+        "predicted_mb": 8.821,
+        "abs_error_mb": 2.871
+      },
+      {
+        "timestamp": "2017-07-07 11:07:00",
+        "actual_mb": 5.414,
+        "predicted_mb": 5.997,
+        "abs_error_mb": 0.583
+      },
+      {
+        "timestamp": "2017-07-07 11:08:00",
+        "actual_mb": 4.66,
+        "predicted_mb": 7.51,
+        "abs_error_mb": 2.85
+      },
+      {
+        "timestamp": "2017-07-07 11:09:00",
+        "actual_mb": 1.138,
+        "predicted_mb": 6.312,
+        "abs_error_mb": 5.174
+      },
+      {
+        "timestamp": "2017-07-07 11:10:00",
+        "actual_mb": 2.75,
+        "predicted_mb": 5.558,
+        "abs_error_mb": 2.808
+      },
+      {
+        "timestamp": "2017-07-07 11:11:00",
+        "actual_mb": 1.281,
+        "predicted_mb": 5.283,
+        "abs_error_mb": 4.002
+      },
+      {
+        "timestamp": "2017-07-07 11:12:00",
+        "actual_mb": 2.683,
+        "predicted_mb": 3.645,
+        "abs_error_mb": 0.961
+      },
+      {
+        "timestamp": "2017-07-07 11:13:00",
+        "actual_mb": 7.193,
+        "predicted_mb": 3.761,
+        "abs_error_mb": 3.431
+      },
+      {
+        "timestamp": "2017-07-07 11:14:00",
+        "actual_mb": 7.031,
+        "predicted_mb": 4.43,
+        "abs_error_mb": 2.601
+      },
+      {
+        "timestamp": "2017-07-07 11:15:00",
+        "actual_mb": 2.892,
+        "predicted_mb": 4.319,
+        "abs_error_mb": 1.427
+      },
+      {
+        "timestamp": "2017-07-07 11:16:00",
+        "actual_mb": 3.84,
+        "predicted_mb": 5.422,
+        "abs_error_mb": 1.582
+      },
+      {
+        "timestamp": "2017-07-07 11:17:00",
+        "actual_mb": 3.235,
+        "predicted_mb": 6.365,
+        "abs_error_mb": 3.13
+      },
+      {
+        "timestamp": "2017-07-07 11:18:00",
+        "actual_mb": 5.34,
+        "predicted_mb": 5.204,
+        "abs_error_mb": 0.136
+      },
+      {
+        "timestamp": "2017-07-07 11:19:00",
+        "actual_mb": 2.244,
+        "predicted_mb": 5.349,
+        "abs_error_mb": 3.105
+      },
+      {
+        "timestamp": "2017-07-07 11:20:00",
+        "actual_mb": 12.256,
+        "predicted_mb": 4.823,
+        "abs_error_mb": 7.434
+      },
+      {
+        "timestamp": "2017-07-07 11:21:00",
+        "actual_mb": 13.316,
+        "predicted_mb": 6.612,
+        "abs_error_mb": 6.704
+      },
+      {
+        "timestamp": "2017-07-07 11:22:00",
+        "actual_mb": 3.736,
+        "predicted_mb": 6.277,
+        "abs_error_mb": 2.541
+      },
+      {
+        "timestamp": "2017-07-07 11:23:00",
+        "actual_mb": 7.979,
+        "predicted_mb": 9.92,
+        "abs_error_mb": 1.942
+      },
+      {
+        "timestamp": "2017-07-07 11:24:00",
+        "actual_mb": 9.763,
+        "predicted_mb": 8.776,
+        "abs_error_mb": 0.987
+      },
+      {
+        "timestamp": "2017-07-07 11:25:00",
+        "actual_mb": 2.014,
+        "predicted_mb": 8.08,
+        "abs_error_mb": 6.066
+      },
+      {
+        "timestamp": "2017-07-07 11:26:00",
+        "actual_mb": 7.261,
+        "predicted_mb": 8.762,
+        "abs_error_mb": 1.501
+      },
+      {
+        "timestamp": "2017-07-07 11:27:00",
+        "actual_mb": 5.802,
+        "predicted_mb": 8.295,
+        "abs_error_mb": 2.493
+      },
+      {
+        "timestamp": "2017-07-07 11:28:00",
+        "actual_mb": 1.175,
+        "predicted_mb": 6.955,
+        "abs_error_mb": 5.781
+      },
+      {
+        "timestamp": "2017-07-07 11:29:00",
+        "actual_mb": 4.98,
+        "predicted_mb": 10.556,
+        "abs_error_mb": 5.576
+      },
+      {
+        "timestamp": "2017-07-07 11:30:00",
+        "actual_mb": 1.781,
+        "predicted_mb": 8.793,
+        "abs_error_mb": 7.012
+      },
+      {
+        "timestamp": "2017-07-07 11:31:00",
+        "actual_mb": 3.708,
+        "predicted_mb": 5.223,
+        "abs_error_mb": 1.515
+      },
+      {
+        "timestamp": "2017-07-07 11:32:00",
+        "actual_mb": 7.148,
+        "predicted_mb": 5.646,
+        "abs_error_mb": 1.501
+      },
+      {
+        "timestamp": "2017-07-07 11:33:00",
+        "actual_mb": 3.015,
+        "predicted_mb": 6.037,
+        "abs_error_mb": 3.021
+      },
+      {
+        "timestamp": "2017-07-07 11:34:00",
+        "actual_mb": 4.631,
+        "predicted_mb": 5.061,
+        "abs_error_mb": 0.43
+      },
+      {
+        "timestamp": "2017-07-07 11:35:00",
+        "actual_mb": 3.218,
+        "predicted_mb": 4.901,
+        "abs_error_mb": 1.683
+      },
+      {
+        "timestamp": "2017-07-07 11:36:00",
+        "actual_mb": 4.462,
+        "predicted_mb": 4.827,
+        "abs_error_mb": 0.365
+      },
+      {
+        "timestamp": "2017-07-07 11:37:00",
+        "actual_mb": 14.048,
+        "predicted_mb": 4.676,
+        "abs_error_mb": 9.371
+      },
+      {
+        "timestamp": "2017-07-07 11:38:00",
+        "actual_mb": 8.18,
+        "predicted_mb": 6.605,
+        "abs_error_mb": 1.576
+      },
+      {
+        "timestamp": "2017-07-07 11:39:00",
+        "actual_mb": 4.39,
+        "predicted_mb": 6.688,
+        "abs_error_mb": 2.298
+      },
+      {
+        "timestamp": "2017-07-07 11:40:00",
+        "actual_mb": 1.478,
+        "predicted_mb": 6.492,
+        "abs_error_mb": 5.014
+      },
+      {
+        "timestamp": "2017-07-07 11:41:00",
+        "actual_mb": 5.617,
+        "predicted_mb": 6.493,
+        "abs_error_mb": 0.876
+      },
+      {
+        "timestamp": "2017-07-07 11:42:00",
+        "actual_mb": 8.734,
+        "predicted_mb": 6.907,
+        "abs_error_mb": 1.827
+      },
+      {
+        "timestamp": "2017-07-07 11:43:00",
+        "actual_mb": 3.181,
+        "predicted_mb": 5.679,
+        "abs_error_mb": 2.498
+      },
+      {
+        "timestamp": "2017-07-07 11:44:00",
+        "actual_mb": 3.32,
+        "predicted_mb": 7.319,
+        "abs_error_mb": 3.999
+      },
+      {
+        "timestamp": "2017-07-07 11:45:00",
+        "actual_mb": 2.7,
+        "predicted_mb": 5.798,
+        "abs_error_mb": 3.098
+      },
+      {
+        "timestamp": "2017-07-07 11:46:00",
+        "actual_mb": 4.323,
+        "predicted_mb": 6.66,
+        "abs_error_mb": 2.337
+      },
+      {
+        "timestamp": "2017-07-07 11:47:00",
+        "actual_mb": 1.65,
+        "predicted_mb": 11.649,
+        "abs_error_mb": 9.999
+      },
+      {
+        "timestamp": "2017-07-07 11:48:00",
+        "actual_mb": 3.388,
+        "predicted_mb": 4.554,
+        "abs_error_mb": 1.166
+      },
+      {
+        "timestamp": "2017-07-07 11:49:00",
+        "actual_mb": 4.298,
+        "predicted_mb": 4.304,
+        "abs_error_mb": 0.006
+      },
+      {
+        "timestamp": "2017-07-07 11:50:00",
+        "actual_mb": 1.385,
+        "predicted_mb": 4.34,
+        "abs_error_mb": 2.955
+      },
+      {
+        "timestamp": "2017-07-07 11:51:00",
+        "actual_mb": 1.589,
+        "predicted_mb": 4.915,
+        "abs_error_mb": 3.326
+      },
+      {
+        "timestamp": "2017-07-07 11:52:00",
+        "actual_mb": 1.417,
+        "predicted_mb": 6.272,
+        "abs_error_mb": 4.854
+      },
+      {
+        "timestamp": "2017-07-07 11:53:00",
+        "actual_mb": 2.944,
+        "predicted_mb": 4.853,
+        "abs_error_mb": 1.908
+      },
+      {
+        "timestamp": "2017-07-07 11:54:00",
+        "actual_mb": 10.903,
+        "predicted_mb": 6.713,
+        "abs_error_mb": 4.19
+      },
+      {
+        "timestamp": "2017-07-07 11:55:00",
+        "actual_mb": 14.342,
+        "predicted_mb": 6.422,
+        "abs_error_mb": 7.92
+      },
+      {
+        "timestamp": "2017-07-07 11:56:00",
+        "actual_mb": 2.792,
+        "predicted_mb": 5.797,
+        "abs_error_mb": 3.005
+      },
+      {
+        "timestamp": "2017-07-07 11:57:00",
+        "actual_mb": 2.641,
+        "predicted_mb": 6.172,
+        "abs_error_mb": 3.531
+      },
+      {
+        "timestamp": "2017-07-07 11:58:00",
+        "actual_mb": 11.377,
+        "predicted_mb": 6.189,
+        "abs_error_mb": 5.188
+      },
+      {
+        "timestamp": "2017-07-07 11:59:00",
+        "actual_mb": 0.0,
+        "predicted_mb": 7.485,
+        "abs_error_mb": 7.485
+      },
+      {
+        "timestamp": "2017-07-07 12:00:00",
+        "actual_mb": 19.488,
+        "predicted_mb": 39.263,
+        "abs_error_mb": 19.775
+      },
+      {
+        "timestamp": "2017-07-07 13:00:00",
+        "actual_mb": 14.007,
+        "predicted_mb": 32.395,
+        "abs_error_mb": 18.388
+      },
+      {
+        "timestamp": "2017-07-07 13:01:00",
+        "actual_mb": 15.066,
+        "predicted_mb": 8.288,
+        "abs_error_mb": 6.778
+      },
+      {
+        "timestamp": "2017-07-07 13:02:00",
+        "actual_mb": 9.693,
+        "predicted_mb": 10.072,
+        "abs_error_mb": 0.38
+      },
+      {
+        "timestamp": "2017-07-07 13:03:00",
+        "actual_mb": 27.902,
+        "predicted_mb": 11.622,
+        "abs_error_mb": 16.279
+      },
+      {
+        "timestamp": "2017-07-07 13:04:00",
+        "actual_mb": 13.239,
+        "predicted_mb": 16.688,
+        "abs_error_mb": 3.449
+      },
+      {
+        "timestamp": "2017-07-07 13:05:00",
+        "actual_mb": 39.953,
+        "predicted_mb": 13.298,
+        "abs_error_mb": 26.655
+      },
+      {
+        "timestamp": "2017-07-07 13:06:00",
+        "actual_mb": 9.642,
+        "predicted_mb": 16.841,
+        "abs_error_mb": 7.199
+      },
+      {
+        "timestamp": "2017-07-07 13:07:00",
+        "actual_mb": 19.511,
+        "predicted_mb": 16.519,
+        "abs_error_mb": 2.993
+      },
+      {
+        "timestamp": "2017-07-07 13:08:00",
+        "actual_mb": 21.258,
+        "predicted_mb": 16.718,
+        "abs_error_mb": 4.54
+      },
+      {
+        "timestamp": "2017-07-07 13:09:00",
+        "actual_mb": 8.445,
+        "predicted_mb": 14.681,
+        "abs_error_mb": 6.235
+      },
+      {
+        "timestamp": "2017-07-07 13:10:00",
+        "actual_mb": 11.705,
+        "predicted_mb": 13.399,
+        "abs_error_mb": 1.694
+      },
+      {
+        "timestamp": "2017-07-07 13:11:00",
+        "actual_mb": 11.21,
+        "predicted_mb": 15.012,
+        "abs_error_mb": 3.803
+      },
+      {
+        "timestamp": "2017-07-07 13:12:00",
+        "actual_mb": 14.154,
+        "predicted_mb": 16.348,
+        "abs_error_mb": 2.194
+      },
+      {
+        "timestamp": "2017-07-07 13:13:00",
+        "actual_mb": 26.135,
+        "predicted_mb": 15.228,
+        "abs_error_mb": 10.907
+      },
+      {
+        "timestamp": "2017-07-07 13:14:00",
+        "actual_mb": 16.356,
+        "predicted_mb": 14.81,
+        "abs_error_mb": 1.546
+      },
+      {
+        "timestamp": "2017-07-07 13:15:00",
+        "actual_mb": 7.435,
+        "predicted_mb": 14.877,
+        "abs_error_mb": 7.442
+      },
+      {
+        "timestamp": "2017-07-07 13:16:00",
+        "actual_mb": 15.323,
+        "predicted_mb": 13.674,
+        "abs_error_mb": 1.649
+      },
+      {
+        "timestamp": "2017-07-07 13:17:00",
+        "actual_mb": 13.116,
+        "predicted_mb": 16.284,
+        "abs_error_mb": 3.169
+      },
+      {
+        "timestamp": "2017-07-07 13:18:00",
+        "actual_mb": 19.127,
+        "predicted_mb": 12.36,
+        "abs_error_mb": 6.767
+      },
+      {
+        "timestamp": "2017-07-07 13:19:00",
+        "actual_mb": 14.604,
+        "predicted_mb": 15.211,
+        "abs_error_mb": 0.607
+      },
+      {
+        "timestamp": "2017-07-07 13:20:00",
+        "actual_mb": 10.56,
+        "predicted_mb": 13.083,
+        "abs_error_mb": 2.523
+      },
+      {
+        "timestamp": "2017-07-07 13:21:00",
+        "actual_mb": 11.341,
+        "predicted_mb": 14.126,
+        "abs_error_mb": 2.785
+      },
+      {
+        "timestamp": "2017-07-07 13:22:00",
+        "actual_mb": 9.309,
+        "predicted_mb": 13.949,
+        "abs_error_mb": 4.64
+      },
+      {
+        "timestamp": "2017-07-07 13:23:00",
+        "actual_mb": 15.476,
+        "predicted_mb": 12.592,
+        "abs_error_mb": 2.884
+      },
+      {
+        "timestamp": "2017-07-07 13:24:00",
+        "actual_mb": 13.388,
+        "predicted_mb": 12.684,
+        "abs_error_mb": 0.704
+      },
+      {
+        "timestamp": "2017-07-07 13:25:00",
+        "actual_mb": 17.174,
+        "predicted_mb": 13.38,
+        "abs_error_mb": 3.794
+      },
+      {
+        "timestamp": "2017-07-07 13:26:00",
+        "actual_mb": 15.045,
+        "predicted_mb": 13.997,
+        "abs_error_mb": 1.048
+      },
+      {
+        "timestamp": "2017-07-07 13:27:00",
+        "actual_mb": 9.893,
+        "predicted_mb": 13.446,
+        "abs_error_mb": 3.552
+      },
+      {
+        "timestamp": "2017-07-07 13:28:00",
+        "actual_mb": 17.191,
+        "predicted_mb": 14.215,
+        "abs_error_mb": 2.976
+      },
+      {
+        "timestamp": "2017-07-07 13:29:00",
+        "actual_mb": 18.17,
+        "predicted_mb": 13.81,
+        "abs_error_mb": 4.361
+      },
+      {
+        "timestamp": "2017-07-07 13:30:00",
+        "actual_mb": 13.404,
+        "predicted_mb": 13.647,
+        "abs_error_mb": 0.243
+      },
+      {
+        "timestamp": "2017-07-07 13:31:00",
+        "actual_mb": 17.931,
+        "predicted_mb": 13.677,
+        "abs_error_mb": 4.254
+      },
+      {
+        "timestamp": "2017-07-07 13:32:00",
+        "actual_mb": 16.905,
+        "predicted_mb": 14.456,
+        "abs_error_mb": 2.448
+      },
+      {
+        "timestamp": "2017-07-07 13:33:00",
+        "actual_mb": 16.742,
+        "predicted_mb": 14.669,
+        "abs_error_mb": 2.073
+      },
+      {
+        "timestamp": "2017-07-07 13:34:00",
+        "actual_mb": 8.469,
+        "predicted_mb": 13.854,
+        "abs_error_mb": 5.385
+      },
+      {
+        "timestamp": "2017-07-07 13:35:00",
+        "actual_mb": 24.835,
+        "predicted_mb": 13.975,
+        "abs_error_mb": 10.86
+      },
+      {
+        "timestamp": "2017-07-07 13:36:00",
+        "actual_mb": 0.09,
+        "predicted_mb": 14.562,
+        "abs_error_mb": 14.472
+      },
+      {
+        "timestamp": "2017-07-07 13:37:00",
+        "actual_mb": 0.019,
+        "predicted_mb": 10.658,
+        "abs_error_mb": 10.639
+      },
+      {
+        "timestamp": "2017-07-07 13:38:00",
+        "actual_mb": 0.019,
+        "predicted_mb": 14.229,
+        "abs_error_mb": 14.21
+      },
+      {
+        "timestamp": "2017-07-07 13:39:00",
+        "actual_mb": 0.021,
+        "predicted_mb": 14.419,
+        "abs_error_mb": 14.398
+      },
+      {
+        "timestamp": "2017-07-07 13:40:00",
+        "actual_mb": 0.019,
+        "predicted_mb": 11.695,
+        "abs_error_mb": 11.676
+      },
+      {
+        "timestamp": "2017-07-07 13:41:00",
+        "actual_mb": 0.019,
+        "predicted_mb": 8.812,
+        "abs_error_mb": 8.792
+      },
+      {
+        "timestamp": "2017-07-07 13:42:00",
+        "actual_mb": 0.019,
+        "predicted_mb": 12.045,
+        "abs_error_mb": 12.026
+      },
+      {
+        "timestamp": "2017-07-07 13:43:00",
+        "actual_mb": 0.092,
+        "predicted_mb": 13.134,
+        "abs_error_mb": 13.042
+      },
+      {
+        "timestamp": "2017-07-07 13:44:00",
+        "actual_mb": 0.112,
+        "predicted_mb": 13.068,
+        "abs_error_mb": 12.956
+      },
+      {
+        "timestamp": "2017-07-07 13:45:00",
+        "actual_mb": 0.019,
+        "predicted_mb": 13.068,
+        "abs_error_mb": 13.048
+      },
+      {
+        "timestamp": "2017-07-07 13:46:00",
+        "actual_mb": 0.02,
+        "predicted_mb": 18.053,
+        "abs_error_mb": 18.033
+      },
+      {
+        "timestamp": "2017-07-07 13:47:00",
+        "actual_mb": 0.058,
+        "predicted_mb": 9.543,
+        "abs_error_mb": 9.485
+      },
+      {
+        "timestamp": "2017-07-07 13:48:00",
+        "actual_mb": 0.02,
+        "predicted_mb": 9.543,
+        "abs_error_mb": 9.523
+      },
+      {
+        "timestamp": "2017-07-07 13:49:00",
+        "actual_mb": 0.019,
+        "predicted_mb": 9.543,
+        "abs_error_mb": 9.524
+      },
+      {
+        "timestamp": "2017-07-07 13:50:00",
+        "actual_mb": 0.073,
+        "predicted_mb": 9.543,
+        "abs_error_mb": 9.47
+      },
+      {
+        "timestamp": "2017-07-07 13:51:00",
+        "actual_mb": 0.043,
+        "predicted_mb": 9.543,
+        "abs_error_mb": 9.5
+      },
+      {
+        "timestamp": "2017-07-07 13:52:00",
+        "actual_mb": 0.055,
+        "predicted_mb": 9.543,
+        "abs_error_mb": 9.489
+      },
+      {
+        "timestamp": "2017-07-07 13:53:00",
+        "actual_mb": 0.019,
+        "predicted_mb": 9.543,
+        "abs_error_mb": 9.524
+      },
+      {
+        "timestamp": "2017-07-07 13:54:00",
+        "actual_mb": 0.021,
+        "predicted_mb": 9.543,
+        "abs_error_mb": 9.522
+      },
+      {
+        "timestamp": "2017-07-07 13:55:00",
+        "actual_mb": 0.023,
+        "predicted_mb": 9.543,
+        "abs_error_mb": 9.521
+      },
+      {
+        "timestamp": "2017-07-07 13:56:00",
+        "actual_mb": 0.019,
+        "predicted_mb": 9.543,
+        "abs_error_mb": 9.524
+      },
+      {
+        "timestamp": "2017-07-07 13:57:00",
+        "actual_mb": 0.023,
+        "predicted_mb": 9.543,
+        "abs_error_mb": 9.521
+      },
+      {
+        "timestamp": "2017-07-07 13:58:00",
+        "actual_mb": 1.697,
+        "predicted_mb": 9.543,
+        "abs_error_mb": 7.846
+      },
+      {
+        "timestamp": "2017-07-07 13:59:00",
+        "actual_mb": 0.827,
+        "predicted_mb": 9.18,
+        "abs_error_mb": 8.353
+      },
+      {
+        "timestamp": "2017-07-07 14:00:00",
+        "actual_mb": 10.438,
+        "predicted_mb": 27.652,
+        "abs_error_mb": 17.214
+      },
+      {
+        "timestamp": "2017-07-07 14:01:00",
+        "actual_mb": 0.467,
+        "predicted_mb": 4.777,
+        "abs_error_mb": 4.31
+      },
+      {
+        "timestamp": "2017-07-07 14:02:00",
+        "actual_mb": 0.434,
+        "predicted_mb": 2.794,
+        "abs_error_mb": 2.36
+      },
+      {
+        "timestamp": "2017-07-07 14:03:00",
+        "actual_mb": 0.073,
+        "predicted_mb": 3.091,
+        "abs_error_mb": 3.018
+      },
+      {
+        "timestamp": "2017-07-07 14:04:00",
+        "actual_mb": 0.029,
+        "predicted_mb": 3.284,
+        "abs_error_mb": 3.255
+      },
+      {
+        "timestamp": "2017-07-07 14:05:00",
+        "actual_mb": 0.024,
+        "predicted_mb": 2.726,
+        "abs_error_mb": 2.702
+      },
+      {
+        "timestamp": "2017-07-07 14:06:00",
+        "actual_mb": 2.594,
+        "predicted_mb": 6.698,
+        "abs_error_mb": 4.103
+      },
+      {
+        "timestamp": "2017-07-07 14:07:00",
+        "actual_mb": 0.793,
+        "predicted_mb": 2.526,
+        "abs_error_mb": 1.733
+      },
+      {
+        "timestamp": "2017-07-07 14:08:00",
+        "actual_mb": 0.037,
+        "predicted_mb": 2.503,
+        "abs_error_mb": 2.466
+      },
+      {
+        "timestamp": "2017-07-07 14:09:00",
+        "actual_mb": 0.045,
+        "predicted_mb": 3.232,
+        "abs_error_mb": 3.187
+      },
+      {
+        "timestamp": "2017-07-07 14:10:00",
+        "actual_mb": 0.015,
+        "predicted_mb": 2.599,
+        "abs_error_mb": 2.584
+      },
+      {
+        "timestamp": "2017-07-07 14:11:00",
+        "actual_mb": 0.02,
+        "predicted_mb": 15.833,
+        "abs_error_mb": 15.814
+      },
+      {
+        "timestamp": "2017-07-07 14:12:00",
+        "actual_mb": 0.027,
+        "predicted_mb": 8.669,
+        "abs_error_mb": 8.642
+      },
+      {
+        "timestamp": "2017-07-07 14:13:00",
+        "actual_mb": 0.015,
+        "predicted_mb": 8.669,
+        "abs_error_mb": 8.654
+      },
+      {
+        "timestamp": "2017-07-07 14:14:00",
+        "actual_mb": 0.024,
+        "predicted_mb": 8.77,
+        "abs_error_mb": 8.746
+      },
+      {
+        "timestamp": "2017-07-07 14:15:00",
+        "actual_mb": 0.015,
+        "predicted_mb": 8.77,
+        "abs_error_mb": 8.755
+      },
+      {
+        "timestamp": "2017-07-07 14:16:00",
+        "actual_mb": 0.02,
+        "predicted_mb": 8.77,
+        "abs_error_mb": 8.749
+      },
+      {
+        "timestamp": "2017-07-07 14:17:00",
+        "actual_mb": 0.045,
+        "predicted_mb": 16.493,
+        "abs_error_mb": 16.448
+      },
+      {
+        "timestamp": "2017-07-07 14:18:00",
+        "actual_mb": 1.619,
+        "predicted_mb": 9.224,
+        "abs_error_mb": 7.605
+      },
+      {
+        "timestamp": "2017-07-07 14:19:00",
+        "actual_mb": 0.38,
+        "predicted_mb": 8.778,
+        "abs_error_mb": 8.398
+      },
+      {
+        "timestamp": "2017-07-07 14:20:00",
+        "actual_mb": 0.233,
+        "predicted_mb": 8.727,
+        "abs_error_mb": 8.494
+      },
+      {
+        "timestamp": "2017-07-07 14:21:00",
+        "actual_mb": 0.176,
+        "predicted_mb": 8.795,
+        "abs_error_mb": 8.618
+      },
+      {
+        "timestamp": "2017-07-07 14:22:00",
+        "actual_mb": 0.027,
+        "predicted_mb": 4.186,
+        "abs_error_mb": 4.16
+      },
+      {
+        "timestamp": "2017-07-07 14:23:00",
+        "actual_mb": 0.016,
+        "predicted_mb": 4.453,
+        "abs_error_mb": 4.437
+      },
+      {
+        "timestamp": "2017-07-07 14:24:00",
+        "actual_mb": 0.02,
+        "predicted_mb": 8.669,
+        "abs_error_mb": 8.649
+      },
+      {
+        "timestamp": "2017-07-07 14:25:00",
+        "actual_mb": 0.023,
+        "predicted_mb": 8.67,
+        "abs_error_mb": 8.647
+      },
+      {
+        "timestamp": "2017-07-07 14:26:00",
+        "actual_mb": 0.032,
+        "predicted_mb": 8.77,
+        "abs_error_mb": 8.738
+      },
+      {
+        "timestamp": "2017-07-07 14:27:00",
+        "actual_mb": 0.057,
+        "predicted_mb": 8.77,
+        "abs_error_mb": 8.713
+      },
+      {
+        "timestamp": "2017-07-07 14:28:00",
+        "actual_mb": 3.703,
+        "predicted_mb": 8.77,
+        "abs_error_mb": 5.066
+      },
+      {
+        "timestamp": "2017-07-07 14:29:00",
+        "actual_mb": 1.369,
+        "predicted_mb": 5.038,
+        "abs_error_mb": 3.669
+      },
+      {
+        "timestamp": "2017-07-07 14:30:00",
+        "actual_mb": 1.08,
+        "predicted_mb": 2.692,
+        "abs_error_mb": 1.613
+      },
+      {
+        "timestamp": "2017-07-07 14:31:00",
+        "actual_mb": 0.248,
+        "predicted_mb": 2.409,
+        "abs_error_mb": 2.16
+      },
+      {
+        "timestamp": "2017-07-07 14:32:00",
+        "actual_mb": 0.274,
+        "predicted_mb": 2.061,
+        "abs_error_mb": 1.787
+      },
+      {
+        "timestamp": "2017-07-07 14:33:00",
+        "actual_mb": 0.022,
+        "predicted_mb": 2.016,
+        "abs_error_mb": 1.994
+      },
+      {
+        "timestamp": "2017-07-07 14:34:00",
+        "actual_mb": 0.036,
+        "predicted_mb": 2.12,
+        "abs_error_mb": 2.084
+      },
+      {
+        "timestamp": "2017-07-07 14:35:00",
+        "actual_mb": 5.242,
+        "predicted_mb": 6.713,
+        "abs_error_mb": 1.471
+      },
+      {
+        "timestamp": "2017-07-07 14:36:00",
+        "actual_mb": 12.112,
+        "predicted_mb": 3.977,
+        "abs_error_mb": 8.135
+      },
+      {
+        "timestamp": "2017-07-07 14:37:00",
+        "actual_mb": 7.655,
+        "predicted_mb": 3.607,
+        "abs_error_mb": 4.049
+      },
+      {
+        "timestamp": "2017-07-07 14:38:00",
+        "actual_mb": 13.656,
+        "predicted_mb": 5.318,
+        "abs_error_mb": 8.339
+      },
+      {
+        "timestamp": "2017-07-07 14:39:00",
+        "actual_mb": 12.686,
+        "predicted_mb": 10.655,
+        "abs_error_mb": 2.03
+      },
+      {
+        "timestamp": "2017-07-07 14:40:00",
+        "actual_mb": 2.549,
+        "predicted_mb": 8.607,
+        "abs_error_mb": 6.058
+      },
+      {
+        "timestamp": "2017-07-07 14:41:00",
+        "actual_mb": 1.696,
+        "predicted_mb": 6.818,
+        "abs_error_mb": 5.122
+      },
+      {
+        "timestamp": "2017-07-07 14:42:00",
+        "actual_mb": 1.619,
+        "predicted_mb": 7.29,
+        "abs_error_mb": 5.671
+      },
+      {
+        "timestamp": "2017-07-07 14:43:00",
+        "actual_mb": 0.157,
+        "predicted_mb": 6.149,
+        "abs_error_mb": 5.991
+      },
+      {
+        "timestamp": "2017-07-07 14:44:00",
+        "actual_mb": 3.428,
+        "predicted_mb": 4.098,
+        "abs_error_mb": 0.67
+      },
+      {
+        "timestamp": "2017-07-07 14:45:00",
+        "actual_mb": 3.762,
+        "predicted_mb": 6.214,
+        "abs_error_mb": 2.452
+      },
+      {
+        "timestamp": "2017-07-07 14:46:00",
+        "actual_mb": 7.239,
+        "predicted_mb": 7.679,
+        "abs_error_mb": 0.44
+      },
+      {
+        "timestamp": "2017-07-07 14:47:00",
+        "actual_mb": 20.71,
+        "predicted_mb": 6.399,
+        "abs_error_mb": 14.31
+      },
+      {
+        "timestamp": "2017-07-07 14:48:00",
+        "actual_mb": 13.747,
+        "predicted_mb": 9.47,
+        "abs_error_mb": 4.277
+      },
+      {
+        "timestamp": "2017-07-07 14:49:00",
+        "actual_mb": 17.652,
+        "predicted_mb": 11.835,
+        "abs_error_mb": 5.817
+      },
+      {
+        "timestamp": "2017-07-07 14:50:00",
+        "actual_mb": 13.546,
+        "predicted_mb": 9.767,
+        "abs_error_mb": 3.779
+      },
+      {
+        "timestamp": "2017-07-07 14:51:00",
+        "actual_mb": 5.737,
+        "predicted_mb": 13.058,
+        "abs_error_mb": 7.321
+      },
+      {
+        "timestamp": "2017-07-07 14:52:00",
+        "actual_mb": 3.187,
+        "predicted_mb": 11.918,
+        "abs_error_mb": 8.731
+      },
+      {
+        "timestamp": "2017-07-07 14:53:00",
+        "actual_mb": 3.053,
+        "predicted_mb": 9.594,
+        "abs_error_mb": 6.541
+      },
+      {
+        "timestamp": "2017-07-07 14:54:00",
+        "actual_mb": 5.907,
+        "predicted_mb": 9.459,
+        "abs_error_mb": 3.551
+      },
+      {
+        "timestamp": "2017-07-07 14:55:00",
+        "actual_mb": 0.39,
+        "predicted_mb": 9.682,
+        "abs_error_mb": 9.292
+      },
+      {
+        "timestamp": "2017-07-07 14:56:00",
+        "actual_mb": 26.21,
+        "predicted_mb": 7.667,
+        "abs_error_mb": 18.543
+      },
+      {
+        "timestamp": "2017-07-07 14:57:00",
+        "actual_mb": 16.561,
+        "predicted_mb": 17.838,
+        "abs_error_mb": 1.277
+      },
+      {
+        "timestamp": "2017-07-07 14:58:00",
+        "actual_mb": 32.818,
+        "predicted_mb": 14.583,
+        "abs_error_mb": 18.235
+      },
+      {
+        "timestamp": "2017-07-07 14:59:00",
+        "actual_mb": 36.005,
+        "predicted_mb": 15.998,
+        "abs_error_mb": 20.007
+      },
+      {
+        "timestamp": "2017-07-07 15:00:00",
+        "actual_mb": 15.749,
+        "predicted_mb": 37.101,
+        "abs_error_mb": 21.351
+      },
+      {
+        "timestamp": "2017-07-07 15:01:00",
+        "actual_mb": 8.168,
+        "predicted_mb": 17.316,
+        "abs_error_mb": 9.148
+      },
+      {
+        "timestamp": "2017-07-07 15:02:00",
+        "actual_mb": 9.215,
+        "predicted_mb": 18.958,
+        "abs_error_mb": 9.743
+      },
+      {
+        "timestamp": "2017-07-07 15:03:00",
+        "actual_mb": 12.159,
+        "predicted_mb": 18.633,
+        "abs_error_mb": 6.475
+      },
+      {
+        "timestamp": "2017-07-07 15:04:00",
+        "actual_mb": 16.127,
+        "predicted_mb": 14.685,
+        "abs_error_mb": 1.442
+      },
+      {
+        "timestamp": "2017-07-07 15:05:00",
+        "actual_mb": 14.039,
+        "predicted_mb": 15.005,
+        "abs_error_mb": 0.965
+      },
+      {
+        "timestamp": "2017-07-07 15:06:00",
+        "actual_mb": 14.03,
+        "predicted_mb": 12.071,
+        "abs_error_mb": 1.959
+      },
+      {
+        "timestamp": "2017-07-07 15:07:00",
+        "actual_mb": 29.675,
+        "predicted_mb": 14.694,
+        "abs_error_mb": 14.981
+      },
+      {
+        "timestamp": "2017-07-07 15:08:00",
+        "actual_mb": 6.629,
+        "predicted_mb": 17.899,
+        "abs_error_mb": 11.269
+      },
+      {
+        "timestamp": "2017-07-07 15:09:00",
+        "actual_mb": 13.348,
+        "predicted_mb": 14.1,
+        "abs_error_mb": 0.752
+      },
+      {
+        "timestamp": "2017-07-07 15:10:00",
+        "actual_mb": 13.0,
+        "predicted_mb": 19.653,
+        "abs_error_mb": 6.653
+      },
+      {
+        "timestamp": "2017-07-07 15:11:00",
+        "actual_mb": 12.722,
+        "predicted_mb": 16.443,
+        "abs_error_mb": 3.72
+      },
+      {
+        "timestamp": "2017-07-07 15:12:00",
+        "actual_mb": 12.733,
+        "predicted_mb": 19.586,
+        "abs_error_mb": 6.853
+      },
+      {
+        "timestamp": "2017-07-07 15:13:00",
+        "actual_mb": 12.748,
+        "predicted_mb": 19.43,
+        "abs_error_mb": 6.682
+      },
+      {
+        "timestamp": "2017-07-07 15:14:00",
+        "actual_mb": 21.912,
+        "predicted_mb": 19.702,
+        "abs_error_mb": 2.21
+      },
+      {
+        "timestamp": "2017-07-07 15:15:00",
+        "actual_mb": 14.72,
+        "predicted_mb": 19.029,
+        "abs_error_mb": 4.309
+      },
+      {
+        "timestamp": "2017-07-07 15:16:00",
+        "actual_mb": 9.065,
+        "predicted_mb": 18.837,
+        "abs_error_mb": 9.772
+      },
+      {
+        "timestamp": "2017-07-07 15:17:00",
+        "actual_mb": 12.605,
+        "predicted_mb": 13.29,
+        "abs_error_mb": 0.685
+      },
+      {
+        "timestamp": "2017-07-07 15:18:00",
+        "actual_mb": 6.906,
+        "predicted_mb": 22.05,
+        "abs_error_mb": 15.144
+      },
+      {
+        "timestamp": "2017-07-07 15:19:00",
+        "actual_mb": 21.899,
+        "predicted_mb": 19.53,
+        "abs_error_mb": 2.37
+      },
+      {
+        "timestamp": "2017-07-07 15:20:00",
+        "actual_mb": 13.42,
+        "predicted_mb": 19.021,
+        "abs_error_mb": 5.601
+      },
+      {
+        "timestamp": "2017-07-07 15:21:00",
+        "actual_mb": 9.001,
+        "predicted_mb": 19.017,
+        "abs_error_mb": 10.016
+      },
+      {
+        "timestamp": "2017-07-07 15:22:00",
+        "actual_mb": 12.491,
+        "predicted_mb": 22.008,
+        "abs_error_mb": 9.518
+      },
+      {
+        "timestamp": "2017-07-07 15:23:00",
+        "actual_mb": 6.532,
+        "predicted_mb": 22.017,
+        "abs_error_mb": 15.485
+      },
+      {
+        "timestamp": "2017-07-07 15:24:00",
+        "actual_mb": 21.901,
+        "predicted_mb": 20.407,
+        "abs_error_mb": 1.494
+      },
+      {
+        "timestamp": "2017-07-07 15:25:00",
+        "actual_mb": 11.948,
+        "predicted_mb": 18.803,
+        "abs_error_mb": 6.855
+      },
+      {
+        "timestamp": "2017-07-07 15:26:00",
+        "actual_mb": 14.658,
+        "predicted_mb": 18.939,
+        "abs_error_mb": 4.281
+      },
+      {
+        "timestamp": "2017-07-07 15:27:00",
+        "actual_mb": 12.92,
+        "predicted_mb": 14.854,
+        "abs_error_mb": 1.934
+      },
+      {
+        "timestamp": "2017-07-07 15:28:00",
+        "actual_mb": 6.043,
+        "predicted_mb": 21.586,
+        "abs_error_mb": 15.543
+      },
+      {
+        "timestamp": "2017-07-07 15:29:00",
+        "actual_mb": 21.9,
+        "predicted_mb": 14.556,
+        "abs_error_mb": 7.344
+      },
+      {
+        "timestamp": "2017-07-07 15:30:00",
+        "actual_mb": 15.177,
+        "predicted_mb": 18.75,
+        "abs_error_mb": 3.573
+      },
+      {
+        "timestamp": "2017-07-07 15:31:00",
+        "actual_mb": 9.35,
+        "predicted_mb": 18.35,
+        "abs_error_mb": 9.0
+      },
+      {
+        "timestamp": "2017-07-07 15:32:00",
+        "actual_mb": 12.096,
+        "predicted_mb": 13.802,
+        "abs_error_mb": 1.707
+      },
+      {
+        "timestamp": "2017-07-07 15:33:00",
+        "actual_mb": 5.521,
+        "predicted_mb": 22.136,
+        "abs_error_mb": 16.615
+      },
+      {
+        "timestamp": "2017-07-07 15:34:00",
+        "actual_mb": 21.892,
+        "predicted_mb": 20.677,
+        "abs_error_mb": 1.216
+      },
+      {
+        "timestamp": "2017-07-07 15:35:00",
+        "actual_mb": 12.766,
+        "predicted_mb": 18.445,
+        "abs_error_mb": 5.679
+      },
+      {
+        "timestamp": "2017-07-07 15:36:00",
+        "actual_mb": 8.943,
+        "predicted_mb": 18.805,
+        "abs_error_mb": 9.862
+      },
+      {
+        "timestamp": "2017-07-07 15:37:00",
+        "actual_mb": 12.106,
+        "predicted_mb": 18.395,
+        "abs_error_mb": 6.289
+      },
+      {
+        "timestamp": "2017-07-07 15:38:00",
+        "actual_mb": 6.52,
+        "predicted_mb": 21.833,
+        "abs_error_mb": 15.313
+      },
+      {
+        "timestamp": "2017-07-07 15:39:00",
+        "actual_mb": 21.902,
+        "predicted_mb": 20.141,
+        "abs_error_mb": 1.761
+      },
+      {
+        "timestamp": "2017-07-07 15:40:00",
+        "actual_mb": 13.474,
+        "predicted_mb": 18.667,
+        "abs_error_mb": 5.193
+      },
+      {
+        "timestamp": "2017-07-07 15:41:00",
+        "actual_mb": 11.17,
+        "predicted_mb": 18.765,
+        "abs_error_mb": 7.595
+      },
+      {
+        "timestamp": "2017-07-07 15:42:00",
+        "actual_mb": 7.386,
+        "predicted_mb": 18.85,
+        "abs_error_mb": 11.463
+      },
+      {
+        "timestamp": "2017-07-07 15:43:00",
+        "actual_mb": 17.376,
+        "predicted_mb": 22.217,
+        "abs_error_mb": 4.84
+      },
+      {
+        "timestamp": "2017-07-07 15:44:00",
+        "actual_mb": 17.081,
+        "predicted_mb": 19.904,
+        "abs_error_mb": 2.823
+      },
+      {
+        "timestamp": "2017-07-07 15:45:00",
+        "actual_mb": 8.469,
+        "predicted_mb": 18.573,
+        "abs_error_mb": 10.104
+      },
+      {
+        "timestamp": "2017-07-07 15:46:00",
+        "actual_mb": 12.594,
+        "predicted_mb": 14.884,
+        "abs_error_mb": 2.29
+      },
+      {
+        "timestamp": "2017-07-07 15:47:00",
+        "actual_mb": 8.358,
+        "predicted_mb": 19.939,
+        "abs_error_mb": 11.581
+      },
+      {
+        "timestamp": "2017-07-07 15:48:00",
+        "actual_mb": 21.9,
+        "predicted_mb": 19.759,
+        "abs_error_mb": 2.141
+      },
+      {
+        "timestamp": "2017-07-07 15:49:00",
+        "actual_mb": 19.271,
+        "predicted_mb": 19.159,
+        "abs_error_mb": 0.112
+      },
+      {
+        "timestamp": "2017-07-07 15:50:00",
+        "actual_mb": 19.699,
+        "predicted_mb": 19.85,
+        "abs_error_mb": 0.151
+      },
+      {
+        "timestamp": "2017-07-07 15:51:00",
+        "actual_mb": 12.174,
+        "predicted_mb": 20.417,
+        "abs_error_mb": 8.243
+      },
+      {
+        "timestamp": "2017-07-07 15:52:00",
+        "actual_mb": 11.135,
+        "predicted_mb": 22.866,
+        "abs_error_mb": 11.732
+      },
+      {
+        "timestamp": "2017-07-07 15:53:00",
+        "actual_mb": 8.722,
+        "predicted_mb": 21.795,
+        "abs_error_mb": 13.074
+      },
+      {
+        "timestamp": "2017-07-07 15:54:00",
+        "actual_mb": 10.255,
+        "predicted_mb": 20.962,
+        "abs_error_mb": 10.708
+      },
+      {
+        "timestamp": "2017-07-07 15:55:00",
+        "actual_mb": 19.897,
+        "predicted_mb": 20.532,
+        "abs_error_mb": 0.635
+      },
+      {
+        "timestamp": "2017-07-07 15:56:00",
+        "actual_mb": 13.503,
+        "predicted_mb": 20.696,
+        "abs_error_mb": 7.193
+      },
+      {
+        "timestamp": "2017-07-07 15:57:00",
+        "actual_mb": 17.093,
+        "predicted_mb": 20.345,
+        "abs_error_mb": 3.253
+      },
+      {
+        "timestamp": "2017-07-07 15:58:00",
+        "actual_mb": 13.065,
+        "predicted_mb": 19.684,
+        "abs_error_mb": 6.62
+      },
+      {
+        "timestamp": "2017-07-07 15:59:00",
+        "actual_mb": 7.117,
+        "predicted_mb": 20.626,
+        "abs_error_mb": 13.509
+      },
+      {
+        "timestamp": "2017-07-07 16:00:00",
+        "actual_mb": 21.906,
+        "predicted_mb": 37.928,
+        "abs_error_mb": 16.022
+      },
+      {
+        "timestamp": "2017-07-07 16:01:00",
+        "actual_mb": 14.001,
+        "predicted_mb": 20.103,
+        "abs_error_mb": 6.101
+      },
+      {
+        "timestamp": "2017-07-07 16:02:00",
+        "actual_mb": 8.278,
+        "predicted_mb": 19.686,
+        "abs_error_mb": 11.408
+      },
+      {
+        "timestamp": "2017-07-07 16:03:00",
+        "actual_mb": 9.165,
+        "predicted_mb": 19.798,
+        "abs_error_mb": 10.633
+      },
+      {
+        "timestamp": "2017-07-07 16:04:00",
+        "actual_mb": 12.615,
+        "predicted_mb": 22.275,
+        "abs_error_mb": 9.66
+      },
+      {
+        "timestamp": "2017-07-07 16:05:00",
+        "actual_mb": 19.475,
+        "predicted_mb": 20.352,
+        "abs_error_mb": 0.877
+      },
+      {
+        "timestamp": "2017-07-07 16:06:00",
+        "actual_mb": 12.687,
+        "predicted_mb": 19.791,
+        "abs_error_mb": 7.104
+      },
+      {
+        "timestamp": "2017-07-07 16:07:00",
+        "actual_mb": 10.896,
+        "predicted_mb": 19.174,
+        "abs_error_mb": 8.278
+      },
+      {
+        "timestamp": "2017-07-07 16:08:00",
+        "actual_mb": 5.359,
+        "predicted_mb": 20.31,
+        "abs_error_mb": 14.951
+      },
+      {
+        "timestamp": "2017-07-07 16:09:00",
+        "actual_mb": 19.537,
+        "predicted_mb": 13.511,
+        "abs_error_mb": 6.026
+      },
+      {
+        "timestamp": "2017-07-07 16:10:00",
+        "actual_mb": 16.202,
+        "predicted_mb": 18.876,
+        "abs_error_mb": 2.674
+      },
+      {
+        "timestamp": "2017-07-07 16:11:00",
+        "actual_mb": 11.773,
+        "predicted_mb": 19.058,
+        "abs_error_mb": 7.285
+      },
+      {
+        "timestamp": "2017-07-07 16:12:00",
+        "actual_mb": 8.351,
+        "predicted_mb": 18.524,
+        "abs_error_mb": 10.173
+      },
+      {
+        "timestamp": "2017-07-07 16:13:00",
+        "actual_mb": 4.901,
+        "predicted_mb": 21.231,
+        "abs_error_mb": 16.33
+      },
+      {
+        "timestamp": "2017-07-07 16:14:00",
+        "actual_mb": 21.916,
+        "predicted_mb": 19.307,
+        "abs_error_mb": 2.608
+      },
+      {
+        "timestamp": "2017-07-07 16:15:00",
+        "actual_mb": 14.612,
+        "predicted_mb": 19.001,
+        "abs_error_mb": 4.39
+      },
+      {
+        "timestamp": "2017-07-07 16:16:00",
+        "actual_mb": 11.875,
+        "predicted_mb": 19.333,
+        "abs_error_mb": 7.458
+      },
+      {
+        "timestamp": "2017-07-07 16:17:00",
+        "actual_mb": 9.192,
+        "predicted_mb": 18.386,
+        "abs_error_mb": 9.194
+      },
+      {
+        "timestamp": "2017-07-07 16:18:00",
+        "actual_mb": 11.157,
+        "predicted_mb": 17.617,
+        "abs_error_mb": 6.46
+      },
+      {
+        "timestamp": "2017-07-07 16:19:00",
+        "actual_mb": 19.856,
+        "predicted_mb": 19.976,
+        "abs_error_mb": 0.12
+      },
+      {
+        "timestamp": "2017-07-07 16:20:00",
+        "actual_mb": 12.92,
+        "predicted_mb": 19.494,
+        "abs_error_mb": 6.574
+      },
+      {
+        "timestamp": "2017-07-07 16:21:00",
+        "actual_mb": 8.356,
+        "predicted_mb": 18.962,
+        "abs_error_mb": 10.606
+      },
+      {
+        "timestamp": "2017-07-07 16:22:00",
+        "actual_mb": 9.384,
+        "predicted_mb": 18.791,
+        "abs_error_mb": 9.407
+      },
+      {
+        "timestamp": "2017-07-07 16:23:00",
+        "actual_mb": 9.65,
+        "predicted_mb": 20.732,
+        "abs_error_mb": 11.082
+      },
+      {
+        "timestamp": "2017-07-07 16:24:00",
+        "actual_mb": 20.547,
+        "predicted_mb": 19.479,
+        "abs_error_mb": 1.068
+      },
+      {
+        "timestamp": "2017-07-07 16:25:00",
+        "actual_mb": 12.377,
+        "predicted_mb": 19.661,
+        "abs_error_mb": 7.284
+      },
+      {
+        "timestamp": "2017-07-07 16:26:00",
+        "actual_mb": 10.571,
+        "predicted_mb": 19.376,
+        "abs_error_mb": 8.804
+      },
+      {
+        "timestamp": "2017-07-07 16:27:00",
+        "actual_mb": 6.802,
+        "predicted_mb": 19.023,
+        "abs_error_mb": 12.221
+      },
+      {
+        "timestamp": "2017-07-07 16:28:00",
+        "actual_mb": 15.626,
+        "predicted_mb": 17.245,
+        "abs_error_mb": 1.619
+      },
+      {
+        "timestamp": "2017-07-07 16:29:00",
+        "actual_mb": 17.54,
+        "predicted_mb": 19.031,
+        "abs_error_mb": 1.491
+      },
+      {
+        "timestamp": "2017-07-07 16:30:00",
+        "actual_mb": 12.594,
+        "predicted_mb": 19.374,
+        "abs_error_mb": 6.78
+      },
+      {
+        "timestamp": "2017-07-07 16:31:00",
+        "actual_mb": 16.62,
+        "predicted_mb": 18.857,
+        "abs_error_mb": 2.237
+      },
+      {
+        "timestamp": "2017-07-07 16:32:00",
+        "actual_mb": 8.534,
+        "predicted_mb": 14.16,
+        "abs_error_mb": 5.626
+      },
+      {
+        "timestamp": "2017-07-07 16:33:00",
+        "actual_mb": 7.136,
+        "predicted_mb": 21.439,
+        "abs_error_mb": 14.302
+      },
+      {
+        "timestamp": "2017-07-07 16:34:00",
+        "actual_mb": 12.89,
+        "predicted_mb": 13.844,
+        "abs_error_mb": 0.954
+      },
+      {
+        "timestamp": "2017-07-07 16:35:00",
+        "actual_mb": 13.911,
+        "predicted_mb": 19.461,
+        "abs_error_mb": 5.55
+      },
+      {
+        "timestamp": "2017-07-07 16:36:00",
+        "actual_mb": 12.57,
+        "predicted_mb": 19.479,
+        "abs_error_mb": 6.908
+      },
+      {
+        "timestamp": "2017-07-07 16:37:00",
+        "actual_mb": 9.208,
+        "predicted_mb": 19.05,
+        "abs_error_mb": 9.841
+      },
+      {
+        "timestamp": "2017-07-07 16:38:00",
+        "actual_mb": 2.991,
+        "predicted_mb": 19.7,
+        "abs_error_mb": 16.709
+      },
+      {
+        "timestamp": "2017-07-07 16:39:00",
+        "actual_mb": 9.409,
+        "predicted_mb": 14.123,
+        "abs_error_mb": 4.714
+      },
+      {
+        "timestamp": "2017-07-07 16:40:00",
+        "actual_mb": 11.887,
+        "predicted_mb": 13.381,
+        "abs_error_mb": 1.494
+      },
+      {
+        "timestamp": "2017-07-07 16:41:00",
+        "actual_mb": 10.963,
+        "predicted_mb": 14.477,
+        "abs_error_mb": 3.514
+      },
+      {
+        "timestamp": "2017-07-07 16:42:00",
+        "actual_mb": 5.385,
+        "predicted_mb": 15.525,
+        "abs_error_mb": 10.14
+      },
+      {
+        "timestamp": "2017-07-07 16:43:00",
+        "actual_mb": 7.046,
+        "predicted_mb": 8.689,
+        "abs_error_mb": 1.642
+      },
+      {
+        "timestamp": "2017-07-07 16:44:00",
+        "actual_mb": 9.244,
+        "predicted_mb": 15.439,
+        "abs_error_mb": 6.195
+      },
+      {
+        "timestamp": "2017-07-07 16:45:00",
+        "actual_mb": 16.045,
+        "predicted_mb": 9.496,
+        "abs_error_mb": 6.549
+      },
+      {
+        "timestamp": "2017-07-07 16:46:00",
+        "actual_mb": 9.956,
+        "predicted_mb": 9.346,
+        "abs_error_mb": 0.611
+      },
+      {
+        "timestamp": "2017-07-07 16:47:00",
+        "actual_mb": 13.707,
+        "predicted_mb": 9.968,
+        "abs_error_mb": 3.739
+      },
+      {
+        "timestamp": "2017-07-07 16:48:00",
+        "actual_mb": 9.183,
+        "predicted_mb": 9.637,
+        "abs_error_mb": 0.454
+      },
+      {
+        "timestamp": "2017-07-07 16:49:00",
+        "actual_mb": 4.737,
+        "predicted_mb": 12.951,
+        "abs_error_mb": 8.214
+      },
+      {
+        "timestamp": "2017-07-07 16:50:00",
+        "actual_mb": 15.829,
+        "predicted_mb": 8.991,
+        "abs_error_mb": 6.839
+      },
+      {
+        "timestamp": "2017-07-07 16:51:00",
+        "actual_mb": 15.991,
+        "predicted_mb": 9.698,
+        "abs_error_mb": 6.294
+      },
+      {
+        "timestamp": "2017-07-07 16:52:00",
+        "actual_mb": 11.924,
+        "predicted_mb": 14.695,
+        "abs_error_mb": 2.77
+      },
+      {
+        "timestamp": "2017-07-07 16:53:00",
+        "actual_mb": 11.521,
+        "predicted_mb": 11.916,
+        "abs_error_mb": 0.395
+      },
+      {
+        "timestamp": "2017-07-07 16:54:00",
+        "actual_mb": 25.024,
+        "predicted_mb": 12.699,
+        "abs_error_mb": 12.324
+      },
+      {
+        "timestamp": "2017-07-07 16:55:00",
+        "actual_mb": 10.846,
+        "predicted_mb": 13.839,
+        "abs_error_mb": 2.992
+      },
+      {
+        "timestamp": "2017-07-07 16:56:00",
+        "actual_mb": 10.907,
+        "predicted_mb": 13.566,
+        "abs_error_mb": 2.66
+      },
+      {
+        "timestamp": "2017-07-07 16:57:00",
+        "actual_mb": 15.812,
+        "predicted_mb": 14.537,
+        "abs_error_mb": 1.275
+      },
+      {
+        "timestamp": "2017-07-07 16:58:00",
+        "actual_mb": 8.052,
+        "predicted_mb": 14.734,
+        "abs_error_mb": 6.682
+      },
+      {
+        "timestamp": "2017-07-07 16:59:00",
+        "actual_mb": 0.0,
+        "predicted_mb": 12.188,
+        "abs_error_mb": 12.188
+      }
+    ],
+    "comparison_models": {
+      "Naive Persistence Baseline": {
+        "MAE": 15744139.856589148,
+        "RMSE": 74093746.6712012,
+        "R2": -0.34408900418023003
+      },
+      "Random Forest": {
+        "MAE": 16555519.400508367,
+        "RMSE": 56716206.930099964,
+        "R2": 0.21244793849596444
+      },
+      "Gradient Boosting": {
+        "MAE": 18584091.591814283,
+        "RMSE": 58347433.668498255,
+        "R2": 0.16649456929242645
+      }
+    }
+  }
+}
